@@ -1,0 +1,45 @@
+project:
+  name: "Customer Churn Prediction System"
+  version: "1.0.0"
+  random_state: 42
+
+data:
+  raw_path: "data/raw/telecom_churn_raw.csv"
+  cleaned_path: "data/processed/cleaned_churn.csv"
+  featured_path: "data/processed/featured_churn.csv"
+  scored_path: "data/processed/scored_customers.csv"
+  synthetic_records: 7043
+  target_column: "Churn"
+  id_column: "customerID"
+
+modeling:
+  test_size: 0.20
+  cv_folds: 5
+  primary_metric: "recall"
+  high_risk_threshold: 0.65
+  medium_risk_threshold: 0.35
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+    class_weight: "balanced"
+    solver: "lbfgs"
+  random_forest:
+    n_estimators: 250
+    max_depth: 10
+    min_samples_split: 10
+    min_samples_leaf: 4
+    class_weight: "balanced_subsample"
+    n_jobs: -1
+
+artifacts:
+  models_dir: "models"
+  reports_dir: "reports"
+  metrics_path: "reports/metrics.json"
+  segment_summary_path: "reports/segment_summary.json"
+  feature_importance_path: "reports/feature_importance.csv"
+  static_dashboard_path: "reports/churn_dashboard.html"
+
+dashboard:
+  host: "127.0.0.1"
+  port: 5050
+  debug: false

@@ -1,0 +1,41 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+.env
+.venv/
+venv/
+ENV/
+
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# Generated artifacts (uncomment if tracking only code)
+# data/raw/*.csv
+# data/processed/*.csv
+# models/*.joblib
+# reports/*.html
+# reports/*.json
+# reports/*.csv
+logs/*.log
+.DS_Store
+Thumbs.db

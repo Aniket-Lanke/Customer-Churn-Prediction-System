@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Churn Prediction &amp; Retention Dashboard</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #2a374c;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --success: #10b981;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    header h1 { margin: 0; font-size: 1.5rem; font-weight: 700; }
+    header p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .badge-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .badge.green {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--success);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+    .container { max-width: 1400px; margin: 0 auto; padding: 24px 32px 48px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.75rem; font-weight: 700; margin: 6px 0 4px; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+    .kpi-danger { color: var(--danger); }
+    .kpi-accent { color: var(--accent); }
+    .kpi-warning { color: var(--warning); }
+    .kpi-success { color: var(--success); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card h2 { margin: 0; font-size: 1.1rem; font-weight: 600; }
+    select, input {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .pill-High { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+    .pill-Medium { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .pill-Low { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .form-field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
+    .form-field select, .form-field input { width: 100%; }
+    .prediction-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+    .table-scroll { overflow-x: auto; }
+    .empty-state {
+      padding: 40px;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Customer Churn Prediction &amp; Retention Decision System</h1>
+      <p>Segment-level churn analytics, high-risk revenue drivers, and Scikit-learn precision/recall evaluation</p>
+    </div>
+    <div class="badge-row" id="headerBadges"></div>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('segments', this)">Segment Churn Rates</button>
+      <button class="tab-btn" onclick="switchTab('drivers', this)">High-Risk Revenue Drivers</button>
+      <button class="tab-btn" onclick="switchTab('models', this)">Model Precision &amp; Recall</button>
+      <button class="tab-btn" onclick="switchTab('scorer', this)">Live Customer Risk Scorer</button>
+    </div>
+
+    <div id="kpiGrid" class="kpi-grid"></div>
+
+    <!-- Tab 1: Segments -->
+    <div id="tab-segments" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2>Segment-Level Churn Rate &amp; Monthly Revenue at Risk</h2>
+          <div>
+            <label for="segmentSelect" style="color:var(--muted);font-size:0.85rem;margin-right:8px;">Segment Dimension:</label>
+            <select id="segmentSelect" onchange="renderSegmentView()">
+              <option value="Contract">Contract Type</option>
+              <option value="tenure_group">Tenure Cohort</option>
+              <option value="InternetService">Internet Service</option>
+              <option value="PaymentMethod">Payment Method</option>
+              <option value="monthly_revenue_tier">Monthly Spend Tier</option>
+              <option value="SeniorStatus">Senior Citizen Status</option>
+            </select>
+          </div>
+        </div>
+        <div id="segmentChart" style="height:380px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>Segment Breakdown Table</h2></div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Segment</th>
+                <th>Customers</th>
+                <th>Churned</th>
+                <th>Churn Rate</th>
+                <th>Avg Pred. Risk</th>
+                <th>High-Risk Accounts</th>
+                <th>Monthly Revenue</th>
+                <th>Monthly Revenue at Risk</th>
+              </tr>
+            </thead>
+            <tbody id="segmentTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: High-Risk Revenue Drivers -->
+    <div id="tab-drivers" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>Top High-Risk Micro-Segments by Revenue at Risk</h2></div>
+          <div id="revenueDriverChart" style="height:400px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Model Feature Drivers (LR Direction + RF Importance)</h2></div>
+          <div id="featureDriverChart" style="height:400px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>Targeted Retention Playbook (High &amp; Medium Risk Cohorts)</h2></div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Recommended Retention Action</th>
+                <th>Target Accounts</th>
+                <th>High-Risk Share</th>
+                <th>Avg Churn Prob</th>
+                <th>Monthly Rev at Risk</th>
+                <th>Annualized Exposure</th>
+              </tr>
+            </thead>
+            <tbody id="playbookTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>Top 20 High-Risk Revenue Accounts for Outreach</h2></div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer ID</th>
+                <th>Contract</th>
+                <th>Internet</th>
+                <th>Tenure (m)</th>
+                <th>Monthly Charges</th>
+                <th>Churn Prob</th>
+                <th>Risk Tier</th>
+                <th>Rev at Risk / mo</th>
+                <th>Next Best Action</th>
+              </tr>
+            </thead>
+            <tbody id="topAccountsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Model Evaluation -->
+    <div id="tab-models" class="tab-panel">
+      <div class="card">
+        <div class="card-header"><h2>Logistic Regression vs. Random Forest Evaluation</h2></div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Classifier</th>
+                <th>Test Precision</th>
+                <th>Test Recall</th>
+                <th>F1-Score</th>
+                <th>Accuracy</th>
+                <th>ROC-AUC</th>
+                <th>PR-AUC</th>
+                <th>5-Fold CV Precision</th>
+                <th>5-Fold CV Recall</th>
+              </tr>
+            </thead>
+            <tbody id="modelComparisonBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>Precision-Recall Tradeoff Curve</h2></div>
+          <div id="prCurveChart" style="height:360px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Threshold Sensitivity &amp; Confusion Matrices</h2></div>
+          <div id="confusionSummary" style="margin-bottom:16px;"></div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Threshold</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1</th>
+                  <th>Flagged Accounts</th>
+                </tr>
+              </thead>
+              <tbody id="thresholdTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 4: Live Risk Scorer -->
+    <div id="tab-scorer" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Interactive Customer Churn Risk &amp; Retention Simulator</h2>
+        </div>
+        <p style="color:var(--muted);margin-top:0;">
+          {% if static_mode %}
+          Running in standalone static HTML mode. Start the live Flask server (<code>python -m churn_system.cli serve</code>) to enable real-time <code>/api/predict</code> scoring.
+          {% else %}
+          Submit a customer profile to score churn probability, revenue exposure, and recommended retention offer in real time via <code>POST /api/predict</code>.
+          {% endif %}
+        </p>
+        <form id="predictForm" onsubmit="submitPrediction(event)">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Contract Type</label>
+              <select name="Contract">
+                <option value="Month-to-month" selected>Month-to-month</option>
+                <option value="One year">One year</option>
+                <option value="Two year">Two year</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Tenure (Months)</label>
+              <input type="number" name="tenure" value="3" min="0" max="120" />
+            </div>
+            <div class="form-field">
+              <label>Monthly Charges ($)</label>
+              <input type="number" name="MonthlyCharges" value="89.50" step="0.5" min="15" max="200" />
+            </div>
+            <div class="form-field">
+              <label>Internet Service</label>
+              <select name="InternetService">
+                <option value="Fiber optic" selected>Fiber optic</option>
+                <option value="DSL">DSL</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Online Security</label>
+              <select name="OnlineSecurity">
+                <option value="No" selected>No</option>
+                <option value="Yes">Yes</option>
+                <option value="No internet service">No internet service</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Tech Support</label>
+              <select name="TechSupport">
+                <option value="No" selected>No</option>
+                <option value="Yes">Yes</option>
+                <option value="No internet service">No internet service</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Payment Method</label>
+              <select name="PaymentMethod">
+                <option value="Electronic check" selected>Electronic check</option>
+                <option value="Mailed check">Mailed check</option>
+                <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                <option value="Credit card (automatic)">Credit card (automatic)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Paperless Billing</label>
+              <select name="PaperlessBilling">
+                <option value="Yes" selected>Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Senior Citizen</label>
+              <select name="SeniorCitizen">
+                <option value="0" selected>No</option>
+                <option value="1">Yes</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Score Customer Risk</button>
+        </form>
+        <div id="predictionResult" class="prediction-box" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ANALYTICS = {{ analytics_data | tojson }};
+    const PLOT_LAYOUT_BASE = {
+      paper_bgcolor: "rgba(0,0,0,0)",
+      plot_bgcolor: "rgba(0,0,0,0)",
+      font: { color: "#e2e8f0", size: 12 },
+      margin: { t: 25, r: 55, b: 55, l: 60 },
+      xaxis: { gridcolor: "#1e293b" },
+      yaxis: { gridcolor: "#1e293b" },
+    };
+
+    const fmtCurrency = (v) => "$" + Number(v || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      btn.classList.add("active");
+      setTimeout(() => window.dispatchEvent(new Event("resize")), 60);
+    }
+
+    function initDashboard() {
+      if (!ANALYTICS || !ANALYTICS.kpis) {
+        document.getElementById("kpiGrid").innerHTML = '<div class="empty-state">No analytics data found. Run <code>python -m churn_system.cli run-all</code> first.</div>';
+        return;
+      }
+
+      const k = ANALYTICS.kpis;
+      const evalData = ANALYTICS.model_evaluation || {};
+      const bestKey = evalData.best_model_key || "random_forest";
+      const bestMetrics = (evalData.models && evalData.models[bestKey]) ? evalData.models[bestKey].test_metrics : {};
+
+      document.getElementById("headerBadges").innerHTML = `
+        <span class="badge">Records: ${k.total_customers.toLocaleString()}</span>
+        <span class="badge green">Champion: ${evalData.best_model_name || "N/A"}</span>
+      `;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Total Customers</div>
+          <div class="kpi-value kpi-accent">${k.total_customers.toLocaleString()}</div>
+          <div class="kpi-sub">${k.churned_customers.toLocaleString()} historical churned</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Overall Churn Rate</div>
+          <div class="kpi-value kpi-warning">${k.overall_churn_rate_pct}%</div>
+          <div class="kpi-sub">Monthly revenue: ${fmtCurrency(k.total_monthly_revenue)}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Monthly Revenue at Risk</div>
+          <div class="kpi-value kpi-danger">${fmtCurrency(k.monthly_revenue_at_risk)}</div>
+          <div class="kpi-sub">Annualized: ${fmtCurrency(k.annualized_revenue_at_risk)}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">High-Risk Accounts</div>
+          <div class="kpi-value kpi-danger">${k.high_risk_customers.toLocaleString()}</div>
+          <div class="kpi-sub">${fmtCurrency(k.high_risk_monthly_revenue)}/mo direct exposure</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Champion Recall / Precision</div>
+          <div class="kpi-value kpi-success">${((bestMetrics.recall || 0) * 100).toFixed(1)}% / ${((bestMetrics.precision || 0) * 100).toFixed(1)}%</div>
+          <div class="kpi-sub">ROC-AUC: ${(bestMetrics.roc_auc || 0).toFixed(3)}</div>
+        </div>
+      `;
+
+      renderSegmentView();
+      renderDriversView();
+      renderModelEvalView();
+    }
+
+    function renderSegmentView() {
+      const dim = document.getElementById("segmentSelect").value;
+      const rows = (ANALYTICS.segments && ANALYTICS.segments[dim]) || [];
+
+      const labels = rows.map((r) => r.segment);
+      const churnRates = rows.map((r) => r.churn_rate_pct);
+      const revRisk = rows.map((r) => r.revenue_at_risk);
+
+      Plotly.newPlot(
+        "segmentChart",
+        [
+          {
+            x: labels,
+            y: churnRates,
+            name: "Churn Rate (%)",
+            type: "bar",
+            marker: { color: "#38bdf8" },
+            yaxis: "y",
+          },
+          {
+            x: labels,
+            y: revRisk,
+            name: "Monthly Revenue at Risk ($)",
+            type: "scatter",
+            mode: "lines+markers",
+            marker: { color: "#ef4444", size: 9 },
+            line: { width: 3 },
+            yaxis: "y2",
+          },
+        ],
+        {
+          ...PLOT_LAYOUT_BASE,
+          legend: { orientation: "h", y: 1.12 },
+          yaxis: { title: "Churn Rate (%)", gridcolor: "#1e293b" },
+          yaxis2: { title: "Revenue at Risk ($)", overlaying: "y", side: "right", showgrid: false },
+        },
+        { responsive: true }
+      );
+
+      document.getElementById("segmentTableBody").innerHTML = rows
+        .map(
+          (r) => `
+          <tr>
+            <td><strong>${r.segment}</strong></td>
+            <td>${r.customers.toLocaleString()}</td>
+            <td>${r.churned.toLocaleString()}</td>
+            <td><strong>${r.churn_rate_pct}%</strong></td>
+            <td>${r.avg_predicted_prob_pct}%</td>
+            <td>${r.high_risk_count.toLocaleString()}</td>
+            <td>${fmtCurrency(r.monthly_revenue)}</td>
+            <td style="color:#fca5a5;"><strong>${fmtCurrency(r.revenue_at_risk)}</strong></td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function renderDriversView() {
+      const matrix = (ANALYTICS.revenue_driver_segments || []).slice().reverse();
+      Plotly.newPlot(
+        "revenueDriverChart",
+        [
+          {
+            y: matrix.map((m) => m.label),
+            x: matrix.map((m) => m.revenue_at_risk),
+            type: "bar",
+            orientation: "h",
+            marker: {
+              color: matrix.map((m) => m.churn_rate_pct),
+              colorscale: "YlOrRd",
+              showscale: true,
+              colorbar: { title: "Churn %" },
+            },
+            text: matrix.map((m) => `${m.churn_rate_pct}% churn`),
+            textposition: "auto",
+          },
+        ],
+        {
+          ...PLOT_LAYOUT_BASE,
+          margin: { t: 20, r: 20, b: 45, l: 255 },
+          xaxis: { title: "Monthly Revenue at Risk ($)", gridcolor: "#1e293b" },
+        },
+        { responsive: true }
+      );
+
+      const drivers = (ANALYTICS.feature_drivers || []).slice(0, 12).reverse();
+      Plotly.newPlot(
+        "featureDriverChart",
+        [
+          {
+            y: drivers.map((d) => d.feature),
+            x: drivers.map((d) => d.combined_driver_score),
+            type: "bar",
+            orientation: "h",
+            marker: {
+              color: drivers.map((d) =>
+                d.direction === "Increases Churn Risk" ? "#ef4444" : "#10b981"
+              ),
+            },
+          },
+        ],
+        {
+          ...PLOT_LAYOUT_BASE,
+          margin: { t: 20, r: 20, b: 45, l: 215 },
+          xaxis: { title: "Combined Driver Score (Red=Risk+, Green=Risk-)", gridcolor: "#1e293b" },
+        },
+        { responsive: true }
+      );
+
+      document.getElementById("playbookTableBody").innerHTML = (ANALYTICS.retention_playbook || [])
+        .map(
+          (p) => `
+          <tr>
+            <td><strong>${p.action}</strong></td>
+            <td>${p.target_customers.toLocaleString()}</td>
+            <td>${p.high_risk_share_pct}%</td>
+            <td>${p.avg_churn_prob_pct}%</td>
+            <td style="color:#fca5a5;"><strong>${fmtCurrency(p.monthly_revenue_at_risk)}</strong></td>
+            <td>${fmtCurrency(p.annualized_exposure)}</td>
+          </tr>
+        `
+        )
+        .join("");
+
+      document.getElementById("topAccountsTableBody").innerHTML = (ANALYTICS.top_risk_accounts || [])
+        .map(
+          (a) => `
+          <tr>
+            <td><code>${a.customerID}</code></td>
+            <td>${a.Contract}</td>
+            <td>${a.InternetService}</td>
+            <td>${a.tenure}</td>
+            <td>${fmtCurrency(a.MonthlyCharges)}</td>
+            <td><strong>${a.churn_probability_pct}%</strong></td>
+            <td><span class="pill pill-${a.risk_tier}">${a.risk_tier}</span></td>
+            <td style="color:#fca5a5;"><strong>${fmtCurrency(a.monthly_revenue_at_risk)}</strong></td>
+            <td>${a.retention_action}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function renderModelEvalView() {
+      const models = (ANALYTICS.model_evaluation && ANALYTICS.model_evaluation.models) || {};
+      const rows = Object.values(models);
+
+      document.getElementById("modelComparisonBody").innerHTML = rows
+        .map((m) => {
+          const t = m.test_metrics;
+          const cv = m.cv_metrics;
+          return `
+            <tr>
+              <td><strong>${m.model_name}</strong></td>
+              <td><strong>${(t.precision * 100).toFixed(2)}%</strong></td>
+              <td><strong>${(t.recall * 100).toFixed(2)}%</strong></td>
+              <td>${(t.f1_score * 100).toFixed(2)}%</td>
+              <td>${(t.accuracy * 100).toFixed(2)}%</td>
+              <td>${t.roc_auc.toFixed(4)}</td>
+              <td>${t.pr_auc.toFixed(4)}</td>
+              <td>${(cv.precision_mean * 100).toFixed(2)}%</td>
+              <td>${(cv.recall_mean * 100).toFixed(2)}%</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      const traces = rows.map((m, idx) => ({
+        x: m.pr_curve.map((pt) => pt.recall),
+        y: m.pr_curve.map((pt) => pt.precision),
+        name: `${m.model_name} (PR-AUC ${m.test_metrics.pr_auc.toFixed(3)})`,
+        type: "scatter",
+        mode: "lines",
+        line: { width: 3, color: idx === 0 ? "#38bdf8" : "#a78bfa" },
+      }));
+
+      Plotly.newPlot(
+        "prCurveChart",
+        traces,
+        {
+          ...PLOT_LAYOUT_BASE,
+          legend: { orientation: "h", y: 1.15 },
+          xaxis: { title: "Recall", range: [0, 1.02], gridcolor: "#1e293b" },
+          yaxis: { title: "Precision", range: [0, 1.02], gridcolor: "#1e293b" },
+        },
+        { responsive: true }
+      );
+
+      document.getElementById("confusionSummary").innerHTML = rows
+        .map((m) => {
+          const cm = m.confusion_matrix;
+          return `<div style="margin-bottom:6px;"><strong>${m.model_name}:</strong> TP=${cm.tp}, FP=${cm.fp}, FN=${cm.fn}, TN=${cm.tn}</div>`;
+        })
+        .join("");
+
+      const threshRows = [];
+      rows.forEach((m) => {
+        (m.threshold_analysis || []).forEach((t) => {
+          threshRows.push(`
+            <tr>
+              <td>${m.model_name}</td>
+              <td>${t.threshold.toFixed(2)}</td>
+              <td>${(t.precision * 100).toFixed(1)}%</td>
+              <td>${(t.recall * 100).toFixed(1)}%</td>
+              <td>${(t.f1 * 100).toFixed(1)}%</td>
+              <td>${t.flagged_customers}</td>
+            </tr>
+          `);
+        });
+      });
+      document.getElementById("thresholdTableBody").innerHTML = threshRows.join("");
+    }
+
+    async function submitPrediction(event) {
+      event.preventDefault();
+      const form = event.target;
+      const payload = Object.fromEntries(new FormData(form).entries());
+      payload.tenure = Number(payload.tenure);
+      payload.MonthlyCharges = Number(payload.MonthlyCharges);
+      payload.SeniorCitizen = Number(payload.SeniorCitizen);
+
+      const box = document.getElementById("predictionResult");
+      box.style.display = "block";
+      box.innerHTML = "Scoring customer profile...";
+
+      try {
+        const res = await fetch("/api/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          box.innerHTML = `<span style="color:#fca5a5;">Error: ${data.error || "Request failed"}</span>`;
+          return;
+        }
+        box.innerHTML = `
+          <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
+            <div><span style="color:var(--muted);font-size:0.8rem;">Churn Probability</span><div style="font-size:1.5rem;font-weight:700;">${data.churn_probability_pct}%</div></div>
+            <div><span style="color:var(--muted);font-size:0.8rem;">Risk Tier</span><div><span class="pill pill-${data.risk_tier}">${data.risk_tier}</span></div></div>
+            <div><span style="color:var(--muted);font-size:0.8rem;">Monthly Rev at Risk</span><div style="font-size:1.2rem;font-weight:700;">$${data.monthly_revenue_at_risk}</div></div>
+            <div><span style="color:var(--muted);font-size:0.8rem;">Recommended Action</span><div style="font-weight:600;color:var(--accent);">${data.retention_action}</div></div>
+          </div>
+        `;
+      } catch (err) {
+        box.innerHTML = '<span style="color:#fcd34d;">Live API unavailable in static HTML mode. Run <code>python -m churn_system.cli serve</code> to use the real-time scorer.</span>';
+      }
+    }
+
+    initDashboard();
+  </script>
+</body>
+</html>

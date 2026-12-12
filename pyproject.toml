@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "customer-churn-prediction-system"
+version = "1.0.0"
+description = "End-to-end ML pipeline and retention analytics dashboard for telecom customer churn prediction."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Aniket", email = "aniket@example.com" }
+]
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.1.0",
+    "scikit-learn>=1.4.0",
+    "scipy>=1.12.0",
+    "joblib>=1.3.0",
+    "PyYAML>=6.0.1",
+    "Flask>=3.0.0",
+    "Flask-Cors>=4.0.0",
+    "plotly>=5.20.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "flake8>=7.0.0",
+    "black>=24.0.0",
+]
+
+[project.scripts]
+churn-cli = "churn_system.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v --tb=short"
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]

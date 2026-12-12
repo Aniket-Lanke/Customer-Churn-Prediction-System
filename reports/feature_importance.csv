@@ -1,0 +1,21 @@
+feature,lr_coefficient,lr_abs_importance,rf_importance,combined_driver_score,direction
+is_month_to_month,0.7027,0.7027,0.1106,0.8958,Increases Churn Risk
+Contract_Two year,-0.8877,0.8877,0.0783,0.854,Reduces Churn Risk
+tenure,-0.4368,0.4368,0.0879,0.6434,Reduces Churn Risk
+Contract_Month-to-month,0.2689,0.2689,0.1023,0.6139,Increases Churn Risk
+TotalCharges,-0.3249,0.3249,0.0586,0.4479,Reduces Churn Risk
+InternetService_Fiber optic,0.3832,0.3832,0.0347,0.3727,Increases Churn Risk
+annualized_revenue,0.1871,0.1871,0.0552,0.3549,Increases Churn Risk
+Contract_One year,0.4713,0.4713,0.0182,0.3477,Increases Churn Risk
+MonthlyCharges,0.1871,0.1871,0.052,0.3405,Increases Churn Risk
+InternetService_DSL,-0.4119,0.4119,0.0162,0.3052,Reduces Churn Risk
+avg_monthly_spend,0.1526,0.1526,0.0436,0.2831,Increases Churn Risk
+tenure_group_49m+,-0.1197,0.1197,0.0283,0.1954,Reduces Churn Risk
+charge_delta,0.0856,0.0856,0.0317,0.1915,Increases Churn Risk
+PaperlessBilling_No,-0.2627,0.2627,0.0073,0.181,Reduces Churn Risk
+is_electronic_check,0.1958,0.1958,0.013,0.1691,Increases Churn Risk
+TechSupport_Yes,-0.2261,0.2261,0.004,0.1454,Reduces Churn Risk
+TechSupport_No,0.1974,0.1974,0.0061,0.1388,Increases Churn Risk
+Dependents_Yes,-0.1836,0.1836,0.0049,0.1256,Reduces Churn Risk
+OnlineSecurity_Yes,-0.1789,0.1789,0.004,0.1188,Reduces Churn Risk
+StreamingTV_No internet service,-0.1187,0.1187,0.0105,0.1143,Reduces Churn Risk

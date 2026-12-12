@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Churn Prediction &amp; Retention Dashboard</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #2a374c;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --success: #10b981;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    header h1 { margin: 0; font-size: 1.5rem; font-weight: 700; }
+    header p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .badge-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .badge.green {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--success);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+    .container { max-width: 1400px; margin: 0 auto; padding: 24px 32px 48px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.75rem; font-weight: 700; margin: 6px 0 4px; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+    .kpi-danger { color: var(--danger); }
+    .kpi-accent { color: var(--accent); }
+    .kpi-warning { color: var(--warning); }
+    .kpi-success { color: var(--success); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card h2 { margin: 0; font-size: 1.1rem; font-weight: 600; }
+    select, input {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .pill-High { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+    .pill-Medium { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .pill-Low { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .form-field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
+    .form-field select, .form-field input { width: 100%; }
+    .prediction-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+    .table-scroll { overflow-x: auto; }
+    .empty-state {
+      padding: 40px;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Customer Churn Prediction &amp; Retention Decision System</h1>
+      <p>Segment-level churn analytics, high-risk revenue drivers, and Scikit-learn precision/recall evaluation</p>
+    </div>
+    <div class="badge-row" id="headerBadges"></div>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('segments', this)">Segment Churn Rates</button>
+      <button class="tab-btn" onclick="switchTab('drivers', this)">High-Risk Revenue Drivers</button>
+      <button class="tab-btn" onclick="switchTab('models', this)">Model Precision &amp; Recall</button>
+      <button class="tab-btn" onclick="switchTab('scorer', this)">Live Customer Risk Scorer</button>
+    </div>
+
+    <div id="kpiGrid" class="kpi-grid"></div>
+
+    <!-- Tab 1: Segments -->
+    <div id="tab-segments" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2>Segment-Level Churn Rate &amp; Monthly Revenue at Risk</h2>
+          <div>
+            <label for="segmentSelect" style="color:var(--muted);font-size:0.85rem;margin-right:8px;">Segment Dimension:</label>
+            <select id="segmentSelect" onchange="renderSegmentView()">
+              <option value="Contract">Contract Type</option>
+              <option value="tenure_group">Tenure Cohort</option>
+              <option value="InternetService">Internet Service</option>
+              <option value="PaymentMethod">Payment Method</option>
+              <option value="monthly_revenue_tier">Monthly Spend Tier</option>
+              <option value="SeniorStatus">Senior Citizen Status</option>
+            </select>
+          </div>
+        </div>
+        <div id="segmentChart" style="height:380px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>Segment Breakdown Table</h2></div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Segment</th>
+                <th>Customers</th>
+                <th>Churned</th>
+                <th>Churn Rate</th>
+                <th>Avg Pred. Risk</th>
+                <th>High-Risk Accounts</th>
+                <th>Monthly Revenue</th>
+                <th>Monthly Revenue at Risk</th>
+              </tr>
+            </thead>
+            <tbody id="segmentTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: High-Risk Revenue Drivers -->
+    <div id="tab-drivers" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>Top High-Risk Micro-Segments by Revenue at Risk</h2></div>
+          <div id="revenueDriverChart" style="height:400px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Model Feature Drivers (LR Direction + RF Importance)</h2></div>
+          <div id="featureDriverChart" style="height:400px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>Targeted Retention Playbook (High &amp; Medium Risk Cohorts)</h2></div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Recommended Retention Action</th>
+                <th>Target Accounts</th>
+                <th>High-Risk Share</th>
+                <th>Avg Churn Prob</th>
+                <th>Monthly Rev at Risk</th>
+                <th>Annualized Exposure</th>
+              </tr>
+            </thead>
+            <tbody id="playbookTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>Top 20 High-Risk Revenue Accounts for Outreach</h2></div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer ID</th>
+                <th>Contract</th>
+                <th>Internet</th>
+                <th>Tenure (m)</th>
+                <th>Monthly Charges</th>
+                <th>Churn Prob</th>
+                <th>Risk Tier</th>
+                <th>Rev at Risk / mo</th>
+                <th>Next Best Action</th>
+              </tr>
+            </thead>
+            <tbody id="topAccountsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Model Evaluation -->
+    <div id="tab-models" class="tab-panel">
+      <div class="card">
+        <div class="card-header"><h2>Logistic Regression vs. Random Forest Evaluation</h2></div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Classifier</th>
+                <th>Test Precision</th>
+                <th>Test Recall</th>
+                <th>F1-Score</th>
+                <th>Accuracy</th>
+                <th>ROC-AUC</th>
+                <th>PR-AUC</th>
+                <th>5-Fold CV Precision</th>
+                <th>5-Fold CV Recall</th>
+              </tr>
+            </thead>
+            <tbody id="modelComparisonBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>Precision-Recall Tradeoff Curve</h2></div>
+          <div id="prCurveChart" style="height:360px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Threshold Sensitivity &amp; Confusion Matrices</h2></div>
+          <div id="confusionSummary" style="margin-bottom:16px;"></div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Threshold</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1</th>
+                  <th>Flagged Accounts</th>
+                </tr>
+              </thead>
+              <tbody id="thresholdTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 4: Live Risk Scorer -->
+    <div id="tab-scorer" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2>Interactive Customer Churn Risk &amp; Retention Simulator</h2>
+        </div>
+        <p style="color:var(--muted);margin-top:0;">
+          
+          Running in standalone static HTML mode. Start the live Flask server (<code>python -m churn_system.cli serve</code>) to enable real-time <code>/api/predict</code> scoring.
+          
+        </p>
+        <form id="predictForm" onsubmit="submitPrediction(event)">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Contract Type</label>
+              <select name="Contract">
+                <option value="Month-to-month" selected>Month-to-month</option>
+                <option value="One year">One year</option>
+                <option value="Two year">Two year</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Tenure (Months)</label>
+              <input type="number" name="tenure" value="3" min="0" max="120" />
+            </div>
+            <div class="form-field">
+              <label>Monthly Charges ($)</label>
+              <input type="number" name="MonthlyCharges" value="89.50" step="0.5" min="15" max="200" />
+            </div>
+            <div class="form-field">
+              <label>Internet Service</label>
+              <select name="InternetService">
+                <option value="Fiber optic" selected>Fiber optic</option>
+                <option value="DSL">DSL</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Online Security</label>
+              <select name="OnlineSecurity">
+                <option value="No" selected>No</option>
+                <option value="Yes">Yes</option>
+                <option value="No internet service">No internet service</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Tech Support</label>
+              <select name="TechSupport">
+                <option value="No" selected>No</option>
+                <option value="Yes">Yes</option>
+                <option value="No internet service">No internet service</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Payment Method</label>
+              <select name="PaymentMethod">
+                <option value="Electronic check" selected>Electronic check</option>
+                <option value="Mailed check">Mailed check</option>
+                <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                <option value="Credit card (automatic)">Credit card (automatic)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Paperless Billing</label>
+              <select name="PaperlessBilling">
+                <option value="Yes" selected>Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Senior Citizen</label>
+              <select name="SeniorCitizen">
+                <option value="0" selected>No</option>
+                <option value="1">Yes</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Score Customer Risk</button>
+        </form>
+        <div id="predictionResult" class="prediction-box" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ANALYTICS = {"feature_drivers": [{"combined_driver_score": 0.8958, "direction": "Increases Churn Risk", "feature": "is_month_to_month", "lr_abs_importance": 0.7027, "lr_coefficient": 0.7027, "rf_importance": 0.1106}, {"combined_driver_score": 0.854, "direction": "Reduces Churn Risk", "feature": "Contract_Two year", "lr_abs_importance": 0.8877, "lr_coefficient": -0.8877, "rf_importance": 0.0783}, {"combined_driver_score": 0.6434, "direction": "Reduces Churn Risk", "feature": "tenure", "lr_abs_importance": 0.4368, "lr_coefficient": -0.4368, "rf_importance": 0.0879}, {"combined_driver_score": 0.6139, "direction": "Increases Churn Risk", "feature": "Contract_Month-to-month", "lr_abs_importance": 0.2689, "lr_coefficient": 0.2689, "rf_importance": 0.1023}, {"combined_driver_score": 0.4479, "direction": "Reduces Churn Risk", "feature": "TotalCharges", "lr_abs_importance": 0.3249, "lr_coefficient": -0.3249, "rf_importance": 0.0586}, {"combined_driver_score": 0.3727, "direction": "Increases Churn Risk", "feature": "InternetService_Fiber optic", "lr_abs_importance": 0.3832, "lr_coefficient": 0.3832, "rf_importance": 0.0347}, {"combined_driver_score": 0.3549, "direction": "Increases Churn Risk", "feature": "annualized_revenue", "lr_abs_importance": 0.1871, "lr_coefficient": 0.1871, "rf_importance": 0.0552}, {"combined_driver_score": 0.3477, "direction": "Increases Churn Risk", "feature": "Contract_One year", "lr_abs_importance": 0.4713, "lr_coefficient": 0.4713, "rf_importance": 0.0182}, {"combined_driver_score": 0.3405, "direction": "Increases Churn Risk", "feature": "MonthlyCharges", "lr_abs_importance": 0.1871, "lr_coefficient": 0.1871, "rf_importance": 0.052}, {"combined_driver_score": 0.3052, "direction": "Reduces Churn Risk", "feature": "InternetService_DSL", "lr_abs_importance": 0.4119, "lr_coefficient": -0.4119, "rf_importance": 0.0162}, {"combined_driver_score": 0.2831, "direction": "Increases Churn Risk", "feature": "avg_monthly_spend", "lr_abs_importance": 0.1526, "lr_coefficient": 0.1526, "rf_importance": 0.0436}, {"combined_driver_score": 0.1954, "direction": "Reduces Churn Risk", "feature": "tenure_group_49m+", "lr_abs_importance": 0.1197, "lr_coefficient": -0.1197, "rf_importance": 0.0283}, {"combined_driver_score": 0.1915, "direction": "Increases Churn Risk", "feature": "charge_delta", "lr_abs_importance": 0.0856, "lr_coefficient": 0.0856, "rf_importance": 0.0317}, {"combined_driver_score": 0.181, "direction": "Reduces Churn Risk", "feature": "PaperlessBilling_No", "lr_abs_importance": 0.2627, "lr_coefficient": -0.2627, "rf_importance": 0.0073}, {"combined_driver_score": 0.1691, "direction": "Increases Churn Risk", "feature": "is_electronic_check", "lr_abs_importance": 0.1958, "lr_coefficient": 0.1958, "rf_importance": 0.013}], "kpis": {"annualized_revenue_at_risk": 2747127.48, "churned_customers": 1675, "high_risk_customers": 1911, "high_risk_monthly_revenue": 174548.76, "medium_risk_customers": 1682, "monthly_revenue_at_risk": 228927.29, "overall_churn_rate_pct": 23.78, "total_customers": 7043, "total_monthly_revenue": 512127.35}, "model_evaluation": {"best_model_key": "logistic_regression", "best_model_name": "Logistic Regression", "dataset_summary": {"churn_rate": 0.2378, "test_records": 1409, "total_records": 7043, "train_records": 5634}, "models": {"logistic_regression": {"classification_report": {"Churned": {"f1-score": 0.5986078886310905, "precision": 0.48956356736242884, "recall": 0.7701492537313432, "support": 335.0}, "Retained": {"f1-score": 0.8231083844580777, "precision": 0.9126984126984127, "recall": 0.749534450651769, "support": 1074.0}, "accuracy": 0.7544357700496807, "macro avg": {"f1-score": 0.7108581365445841, "precision": 0.7011309900304208, "recall": 0.7598418521915562, "support": 1409.0}, "weighted avg": {"f1-score": 0.7697317584097877, "precision": 0.8120950250564293, "recall": 0.7544357700496807, "support": 1409.0}}, "confusion_matrix": {"fn": 77, "fp": 269, "tn": 805, "tp": 258}, "cv_metrics": {"f1_mean": 0.6124, "precision_mean": 0.4936, "recall_mean": 0.8067, "roc_auc_mean": 0.8504}, "model_name": "Logistic Regression", "pr_curve": [{"precision": 0.2378, "recall": 1.0, "threshold": 0.0043}, {"precision": 0.2458, "recall": 1.0, "threshold": 0.0123}, {"precision": 0.2544, "recall": 1.0, "threshold": 0.0188}, {"precision": 0.2636, "recall": 1.0, "threshold": 0.0291}, {"precision": 0.2735, "recall": 1.0, "threshold": 0.0398}, {"precision": 0.2841, "recall": 1.0, "threshold": 0.0534}, {"precision": 0.2957, "recall": 1.0, "threshold": 0.0711}, {"precision": 0.3045, "recall": 0.9881, "threshold": 0.0921}, {"precision": 0.3151, "recall": 0.9791, "threshold": 0.1153}, {"precision": 0.3286, "recall": 0.9761, "threshold": 0.14}, {"precision": 0.3425, "recall": 0.9701, "threshold": 0.1701}, {"precision": 0.3544, "recall": 0.9552, "threshold": 0.2065}, {"precision": 0.3664, "recall": 0.9373, "threshold": 0.2393}, {"precision": 0.3798, "recall": 0.9194, "threshold": 0.2728}, {"precision": 0.3948, "recall": 0.9015, "threshold": 0.3133}, {"precision": 0.4075, "recall": 0.8746, "threshold": 0.3466}, {"precision": 0.4264, "recall": 0.8567, "threshold": 0.3787}, {"precision": 0.4466, "recall": 0.8358, "threshold": 0.4117}, {"precision": 0.4664, "recall": 0.809, "threshold": 0.4507}, {"precision": 0.4841, "recall": 0.7731, "threshold": 0.494}, {"precision": 0.5072, "recall": 0.7403, "threshold": 0.5496}, {"precision": 0.5282, "recall": 0.6985, "threshold": 0.5925}, {"precision": 0.5668, "recall": 0.6716, "threshold": 0.6271}, {"precision": 0.5783, "recall": 0.606, "threshold": 0.6664}, {"precision": 0.6098, "recall": 0.5552, "threshold": 0.6995}, {"precision": 0.6062, "recall": 0.4687, "threshold": 0.7486}, {"precision": 0.6291, "recall": 0.4, "threshold": 0.7841}, {"precision": 0.6707, "recall": 0.3343, "threshold": 0.8112}, {"precision": 0.7355, "recall": 0.2657, "threshold": 0.8517}, {"precision": 0.7333, "recall": 0.1642, "threshold": 0.8832}, {"precision": 0.6897, "recall": 0.0597, "threshold": 0.9187}], "test_metrics": {"accuracy": 0.7544, "f1_score": 0.5986, "pr_auc": 0.5868, "precision": 0.4896, "recall": 0.7701, "roc_auc": 0.8396}, "threshold_analysis": [{"f1": 0.542, "flagged_customers": 783, "precision": 0.387, "recall": 0.9045, "threshold": 0.3}, {"f1": 0.5781, "flagged_customers": 644, "precision": 0.4394, "recall": 0.8448, "threshold": 0.4}, {"f1": 0.5986, "flagged_customers": 527, "precision": 0.4896, "recall": 0.7701, "threshold": 0.5}, {"f1": 0.6034, "flagged_customers": 434, "precision": 0.5346, "recall": 0.6925, "threshold": 0.6}, {"f1": 0.579, "flagged_customers": 304, "precision": 0.6086, "recall": 0.5522, "threshold": 0.7}]}, "random_forest": {"classification_report": {"Churned": {"f1-score": 0.5956907477820025, "precision": 0.5176211453744494, "recall": 0.7014925373134329, "support": 335.0}, "Retained": {"f1-score": 0.8427796944307541, "precision": 0.8952879581151832, "recall": 0.7960893854748603, "support": 1074.0}, "accuracy": 0.7735982966643009, "macro avg": {"f1-score": 0.7192352211063783, "precision": 0.7064545517448163, "recall": 0.7487909613941466, "support": 1409.0}, "weighted avg": {"f1-score": 0.7840324998762248, "precision": 0.8054949259873295, "recall": 0.7735982966643009, "support": 1409.0}}, "confusion_matrix": {"fn": 100, "fp": 219, "tn": 855, "tp": 235}, "cv_metrics": {"f1_mean": 0.6047, "precision_mean": 0.5231, "recall_mean": 0.7164, "roc_auc_mean": 0.8409}, "model_name": "Random Forest", "pr_curve": [{"precision": 0.2378, "recall": 1.0, "threshold": 0.0}, {"precision": 0.246, "recall": 1.0, "threshold": 0.0117}, {"precision": 0.2546, "recall": 1.0, "threshold": 0.0204}, {"precision": 0.2622, "recall": 0.994, "threshold": 0.0302}, {"precision": 0.2721, "recall": 0.994, "threshold": 0.0415}, {"precision": 0.2827, "recall": 0.994, "threshold": 0.0537}, {"precision": 0.2942, "recall": 0.994, "threshold": 0.0668}, {"precision": 0.3039, "recall": 0.9851, "threshold": 0.0848}, {"precision": 0.3173, "recall": 0.9851, "threshold": 0.1041}, {"precision": 0.331, "recall": 0.9821, "threshold": 0.1181}, {"precision": 0.3407, "recall": 0.9642, "threshold": 0.1392}, {"precision": 0.3548, "recall": 0.9552, "threshold": 0.1629}, {"precision": 0.3657, "recall": 0.9343, "threshold": 0.1892}, {"precision": 0.3802, "recall": 0.9194, "threshold": 0.2209}, {"precision": 0.3966, "recall": 0.9045, "threshold": 0.2592}, {"precision": 0.4136, "recall": 0.8866, "threshold": 0.2922}, {"precision": 0.4286, "recall": 0.8597, "threshold": 0.3326}, {"precision": 0.4441, "recall": 0.8299, "threshold": 0.3728}, {"precision": 0.4621, "recall": 0.8, "threshold": 0.4069}, {"precision": 0.4831, "recall": 0.7701, "threshold": 0.4372}, {"precision": 0.5061, "recall": 0.7373, "threshold": 0.4716}, {"precision": 0.5181, "recall": 0.6836, "threshold": 0.5137}, {"precision": 0.5455, "recall": 0.6448, "threshold": 0.5533}, {"precision": 0.5714, "recall": 0.597, "threshold": 0.5909}, {"precision": 0.5888, "recall": 0.5343, "threshold": 0.6394}, {"precision": 0.6163, "recall": 0.4746, "threshold": 0.6757}, {"precision": 0.6415, "recall": 0.406, "threshold": 0.7211}, {"precision": 0.6506, "recall": 0.3224, "threshold": 0.7628}, {"precision": 0.675, "recall": 0.2418, "threshold": 0.7923}, {"precision": 0.6892, "recall": 0.1522, "threshold": 0.8278}, {"precision": 0.6071, "recall": 0.0507, "threshold": 0.8804}], "test_metrics": {"accuracy": 0.7736, "f1_score": 0.5957, "pr_auc": 0.5764, "precision": 0.5176, "recall": 0.7015, "roc_auc": 0.8338}, "threshold_analysis": [{"f1": 0.5651, "flagged_customers": 709, "precision": 0.4161, "recall": 0.8806, "threshold": 0.3}, {"f1": 0.5807, "flagged_customers": 588, "precision": 0.4558, "recall": 0.8, "threshold": 0.4}, {"f1": 0.5957, "flagged_customers": 454, "precision": 0.5176, "recall": 0.7015, "threshold": 0.5}, {"f1": 0.5778, "flagged_customers": 340, "precision": 0.5735, "recall": 0.5821, "threshold": 0.6}, {"f1": 0.5123, "flagged_customers": 235, "precision": 0.6213, "recall": 0.4358, "threshold": 0.7}]}}, "selection_criterion": "recall"}, "retention_playbook": [{"action": "Offer 12-month contract discount + complimentary Online Security bundle", "annualized_exposure": 980257.56, "avg_churn_prob_pct": 82.4, "high_risk_share_pct": 94.4, "monthly_revenue_at_risk": 81688.13, "target_customers": 1054}, {"action": "Incentivize Auto-Pay enrollment ($5/mo credit for 6 months)", "annualized_exposure": 471427.44, "avg_churn_prob_pct": 59.0, "high_risk_share_pct": 36.7, "monthly_revenue_at_risk": 39285.62, "target_customers": 843}, {"action": "Early-tenure concierge onboarding + 1-year loyalty rate lock", "annualized_exposure": 435112.8, "avg_churn_prob_pct": 66.2, "high_risk_share_pct": 55.9, "monthly_revenue_at_risk": 36259.4, "target_customers": 749}, {"action": "Proactive account review \u0026 tiered bundle optimization", "annualized_exposure": 391064.4, "avg_churn_prob_pct": 56.8, "high_risk_share_pct": 29.8, "monthly_revenue_at_risk": 32588.7, "target_customers": 588}, {"action": "Targeted retention outreach with multi-service discount", "annualized_exposure": 134495.04, "avg_churn_prob_pct": 47.7, "high_risk_share_pct": 3.6, "monthly_revenue_at_risk": 11207.92, "target_customers": 359}], "revenue_driver_segments": [{"avg_monthly_charge": 95.66, "churn_rate_pct": 64.18, "contract": "Month-to-month", "customers": 790, "high_risk_customers": 766, "internet_service": "Fiber optic", "label": "Month-to-month | Fiber optic | Electronic check", "payment_method": "Electronic check", "revenue_at_risk": 63479.35}, {"avg_monthly_charge": 95.3, "churn_rate_pct": 49.88, "contract": "Month-to-month", "customers": 403, "high_risk_customers": 328, "internet_service": "Fiber optic", "label": "Month-to-month | Fiber optic | Mailed check", "payment_method": "Mailed check", "revenue_at_risk": 28982.66}, {"avg_monthly_charge": 72.51, "churn_rate_pct": 34.97, "contract": "Month-to-month", "customers": 652, "high_risk_customers": 263, "internet_service": "DSL", "label": "Month-to-month | DSL | Electronic check", "payment_method": "Electronic check", "revenue_at_risk": 28564.2}, {"avg_monthly_charge": 97.16, "churn_rate_pct": 51.82, "contract": "Month-to-month", "customers": 247, "high_risk_customers": 214, "internet_service": "Fiber optic", "label": "Month-to-month | Fiber optic | Bank transfer (automatic)", "payment_method": "Bank transfer (automatic)", "revenue_at_risk": 18630.65}, {"avg_monthly_charge": 96.32, "churn_rate_pct": 54.96, "contract": "Month-to-month", "customers": 242, "high_risk_customers": 196, "internet_service": "Fiber optic", "label": "Month-to-month | Fiber optic | Credit card (automatic)", "payment_method": "Credit card (automatic)", "revenue_at_risk": 17772.45}, {"avg_monthly_charge": 70.64, "churn_rate_pct": 23.2, "contract": "Month-to-month", "customers": 319, "high_risk_customers": 26, "internet_service": "DSL", "label": "Month-to-month | DSL | Mailed check", "payment_method": "Mailed check", "revenue_at_risk": 10216.34}, {"avg_monthly_charge": 70.15, "churn_rate_pct": 27.65, "contract": "Month-to-month", "customers": 217, "high_risk_customers": 39, "internet_service": "DSL", "label": "Month-to-month | DSL | Bank transfer (automatic)", "payment_method": "Bank transfer (automatic)", "revenue_at_risk": 7714.09}, {"avg_monthly_charge": 96.01, "churn_rate_pct": 18.05, "contract": "One year", "customers": 205, "high_risk_customers": 18, "internet_service": "Fiber optic", "label": "One year | Fiber optic | Bank transfer (automatic)", "payment_method": "Bank transfer (automatic)", "revenue_at_risk": 7424.05}, {"avg_monthly_charge": 71.64, "churn_rate_pct": 24.4, "contract": "Month-to-month", "customers": 209, "high_risk_customers": 28, "internet_service": "DSL", "label": "Month-to-month | DSL | Credit card (automatic)", "payment_method": "Credit card (automatic)", "revenue_at_risk": 7278.56}, {"avg_monthly_charge": 95.47, "churn_rate_pct": 13.27, "contract": "One year", "customers": 196, "high_risk_customers": 9, "internet_service": "Fiber optic", "label": "One year | Fiber optic | Credit card (automatic)", "payment_method": "Credit card (automatic)", "revenue_at_risk": 6608.85}, {"avg_monthly_charge": 96.48, "churn_rate_pct": 16.15, "contract": "One year", "customers": 130, "high_risk_customers": 6, "internet_service": "Fiber optic", "label": "One year | Fiber optic | Mailed check", "payment_method": "Mailed check", "revenue_at_risk": 4319.72}, {"avg_monthly_charge": 96.93, "churn_rate_pct": 20.22, "contract": "One year", "customers": 89, "high_risk_customers": 17, "internet_service": "Fiber optic", "label": "One year | Fiber optic | Electronic check", "payment_method": "Electronic check", "revenue_at_risk": 3847.77}], "segments": {"Contract": [{"avg_predicted_prob_pct": 60.72, "churn_rate_pct": 38.35, "churned": 1481, "customers": 3862, "high_risk_count": 1861, "monthly_revenue": 282788.41, "revenue_at_risk": 189544.91, "segment": "Month-to-month"}, {"avg_predicted_prob_pct": 23.78, "churn_rate_pct": 10.53, "churned": 152, "customers": 1444, "high_risk_count": 50, "monthly_revenue": 104536.33, "revenue_at_risk": 29152.62, "segment": "One year"}, {"avg_predicted_prob_pct": 6.81, "churn_rate_pct": 2.42, "churned": 42, "customers": 1737, "high_risk_count": 0, "monthly_revenue": 124802.61, "revenue_at_risk": 10229.76, "segment": "Two year"}], "InternetService": [{"avg_predicted_prob_pct": 54.33, "churn_rate_pct": 36.1, "churned": 1105, "customers": 3061, "high_risk_count": 1554, "monthly_revenue": 293226.18, "revenue_at_risk": 159485.51, "segment": "Fiber optic"}, {"avg_predicted_prob_pct": 34.38, "churn_rate_pct": 18.2, "churned": 458, "customers": 2516, "high_risk_count": 356, "monthly_revenue": 179112.39, "revenue_at_risk": 61736.71, "segment": "DSL"}, {"avg_predicted_prob_pct": 19.0, "churn_rate_pct": 7.64, "churned": 112, "customers": 1466, "high_risk_count": 1, "monthly_revenue": 39788.78, "revenue_at_risk": 7705.07, "segment": "No"}], "PaymentMethod": [{"avg_predicted_prob_pct": 54.74, "churn_rate_pct": 35.56, "churned": 835, "customers": 2348, "high_risk_count": 1047, "monthly_revenue": 172143.72, "revenue_at_risk": 103670.52, "segment": "Electronic check"}, {"avg_predicted_prob_pct": 37.03, "churn_rate_pct": 20.83, "churned": 332, "customers": 1594, "high_risk_count": 360, "monthly_revenue": 115113.61, "revenue_at_risk": 48300.82, "segment": "Mailed check"}, {"avg_predicted_prob_pct": 30.94, "churn_rate_pct": 17.07, "churned": 263, "customers": 1541, "high_risk_count": 271, "monthly_revenue": 111358.11, "revenue_at_risk": 39441.7, "segment": "Bank transfer (automatic)"}, {"avg_predicted_prob_pct": 29.12, "churn_rate_pct": 15.71, "churned": 245, "customers": 1560, "high_risk_count": 233, "monthly_revenue": 113511.91, "revenue_at_risk": 37514.25, "segment": "Credit card (automatic)"}], "SeniorStatus": [{"avg_predicted_prob_pct": 45.68, "churn_rate_pct": 28.32, "churned": 316, "customers": 1116, "high_risk_count": 387, "monthly_revenue": 82482.4, "revenue_at_risk": 41388.89, "segment": "Senior Citizen"}, {"avg_predicted_prob_pct": 38.75, "churn_rate_pct": 22.93, "churned": 1359, "customers": 5927, "high_risk_count": 1524, "monthly_revenue": 429644.95, "revenue_at_risk": 187538.4, "segment": "Non-Senior"}], "monthly_revenue_tier": [{"avg_predicted_prob_pct": 54.4, "churn_rate_pct": 35.84, "churned": 611, "customers": 1705, "high_risk_count": 854, "monthly_revenue": 176415.18, "revenue_at_risk": 96015.32, "segment": "Premium ($95+)"}, {"avg_predicted_prob_pct": 43.94, "churn_rate_pct": 27.07, "churned": 729, "customers": 2693, "high_risk_count": 871, "monthly_revenue": 223220.61, "revenue_at_risk": 99365.55, "segment": "High ($70-$95)"}, {"avg_predicted_prob_pct": 34.62, "churn_rate_pct": 18.3, "churned": 230, "customers": 1257, "high_risk_count": 186, "monthly_revenue": 75562.71, "revenue_at_risk": 26495.17, "segment": "Medium ($35-$70)"}, {"avg_predicted_prob_pct": 18.78, "churn_rate_pct": 7.56, "churned": 105, "customers": 1388, "high_risk_count": 0, "monthly_revenue": 36928.85, "revenue_at_risk": 7051.25, "segment": "Low (\u003c$35)"}], "tenure_group": [{"avg_predicted_prob_pct": 71.88, "churn_rate_pct": 51.73, "churned": 329, "customers": 636, "high_risk_count": 430, "monthly_revenue": 46741.92, "revenue_at_risk": 36567.09, "segment": "0-6m"}, {"avg_predicted_prob_pct": 62.78, "churn_rate_pct": 41.21, "churned": 272, "customers": 660, "high_risk_count": 352, "monthly_revenue": 46963.57, "revenue_at_risk": 32673.06, "segment": "7-12m"}, {"avg_predicted_prob_pct": 50.09, "churn_rate_pct": 30.35, "churned": 495, "customers": 1631, "high_risk_count": 571, "monthly_revenue": 119713.28, "revenue_at_risk": 67032.29, "segment": "13-24m"}, {"avg_predicted_prob_pct": 35.6, "churn_rate_pct": 18.8, "churned": 556, "customers": 2957, "high_risk_count": 558, "monthly_revenue": 215511.69, "revenue_at_risk": 87095.77, "segment": "25-48m"}, {"avg_predicted_prob_pct": 5.64, "churn_rate_pct": 1.98, "churned": 23, "customers": 1159, "high_risk_count": 0, "monthly_revenue": 83196.89, "revenue_at_risk": 5559.08, "segment": "49m+"}]}, "top_risk_accounts": [{"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 118.75, "PaymentMethod": "Bank transfer (automatic)", "churn_probability_pct": 93.9, "customerID": "3432-ZJWOB", "monthly_revenue_at_risk": 111.52, "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle", "risk_tier": "High", "tenure": 1}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 118.75, "PaymentMethod": "Electronic check", "churn_probability_pct": 93.0, "customerID": "8790-GNFKK", "monthly_revenue_at_risk": 110.43, "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle", "risk_tier": "High", "tenure": 10}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 116.02, "PaymentMethod": "Electronic check", "churn_probability_pct": 94.9, "customerID": "3068-GODOK", "monthly_revenue_at_risk": 110.13, "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle", "risk_tier": "High", "tenure": 3}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 114.84, "PaymentMethod": "Electronic check", "churn_probability_pct": 95.0, "customerID": "2278-MZPVE", "monthly_revenue_at_risk": 109.12, "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle", "risk_tier": "High", "tenure": 1}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 114.67, "PaymentMethod": "Mailed check", "churn_probability_pct": 94.8, "customerID": "9787-FPTUE", "monthly_revenue_at_risk": 108.67, "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle", "risk_tier": "High", "tenure": 11}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 118.75, "PaymentMethod": "Credit card (automatic)", "churn_probability_pct": 91.5, "customerID": "2889-LHFOM", "monthly_revenue_at_risk": 108.62, "retention_action": "Early-tenure concierge onboarding + 1-year loyalty rate lock", "risk_tier": "High", "tenure": 0}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 113.78, "PaymentMethod": "Electronic check", "churn_probability_pct": 95.3, "customerID": "2498-IMCIR", "monthly_revenue_at_risk": 108.39, "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle", "risk_tier": "High", "tenure": 1}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 117.51, "PaymentMethod": "Electronic check", "churn_probability_pct": 92.2, "customerID": "6893-PTPNI", "monthly_revenue_at_risk": 108.38, "retention_action": "Early-tenure concierge onboarding + 1-year loyalty rate lock", "risk_tier": "High", "tenure": 8}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 116.65, "PaymentMethod": "Electronic check", "churn_probability_pct": 92.5, "customerID": "6591-AMXXE", "monthly_revenue_at_risk": 107.88, "retention_action": "Early-tenure concierge onboarding + 1-year loyalty rate lock", "risk_tier": "High", "tenure": 10}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 118.3, "PaymentMethod": "Electronic check", "churn_probability_pct": 91.1, "customerID": "3567-HDCPR", "monthly_revenue_at_risk": 107.75, "retention_action": "Early-tenure concierge onboarding + 1-year loyalty rate lock", "risk_tier": "High", "tenure": 4}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 115.45, "PaymentMethod": "Electronic check", "churn_probability_pct": 93.1, "customerID": "6742-ZFWQW", "monthly_revenue_at_risk": 107.52, "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle", "risk_tier": "High", "tenure": 3}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 113.69, "PaymentMethod": "Electronic check", "churn_probability_pct": 94.3, "customerID": "2556-VKVVL", "monthly_revenue_at_risk": 107.22, "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle", "risk_tier": "High", "tenure": 2}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 116.89, "PaymentMethod": "Bank transfer (automatic)", "churn_probability_pct": 91.7, "customerID": "3548-QBNUW", "monthly_revenue_at_risk": 107.22, "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle", "risk_tier": "High", "tenure": 8}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 117.62, "PaymentMethod": "Credit card (automatic)", "churn_probability_pct": 91.1, "customerID": "5120-ULVSW", "monthly_revenue_at_risk": 107.19, "retention_action": "Early-tenure concierge onboarding + 1-year loyalty rate lock", "risk_tier": "High", "tenure": 0}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 116.87, "PaymentMethod": "Credit card (automatic)", "churn_probability_pct": 91.6, "customerID": "6894-FPWIN", "monthly_revenue_at_risk": 107.08, "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle", "risk_tier": "High", "tenure": 2}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 111.47, "PaymentMethod": "Electronic check", "churn_probability_pct": 94.8, "customerID": "7335-WAAOE", "monthly_revenue_at_risk": 105.7, "retention_action": "Early-tenure concierge onboarding + 1-year loyalty rate lock", "risk_tier": "High", "tenure": 0}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 111.02, "PaymentMethod": "Electronic check", "churn_probability_pct": 95.2, "customerID": "2394-UGXAR", "monthly_revenue_at_risk": 105.69, "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle", "risk_tier": "High", "tenure": 10}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 109.91, "PaymentMethod": "Electronic check", "churn_probability_pct": 96.0, "customerID": "4253-RMUBR", "monthly_revenue_at_risk": 105.49, "retention_action": "Early-tenure concierge onboarding + 1-year loyalty rate lock", "risk_tier": "High", "tenure": 1}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 115.6, "PaymentMethod": "Electronic check", "churn_probability_pct": 91.2, "customerID": "6427-EUIFJ", "monthly_revenue_at_risk": 105.42, "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle", "risk_tier": "High", "tenure": 24}, {"Contract": "Month-to-month", "InternetService": "Fiber optic", "MonthlyCharges": 118.75, "PaymentMethod": "Bank transfer (automatic)", "churn_probability_pct": 88.4, "customerID": "7359-UEBNG", "monthly_revenue_at_risk": 105.02, "retention_action": "Early-tenure concierge onboarding + 1-year loyalty rate lock", "risk_tier": "High", "tenure": 10}]};
+    const PLOT_LAYOUT_BASE = {
+      paper_bgcolor: "rgba(0,0,0,0)",
+      plot_bgcolor: "rgba(0,0,0,0)",
+      font: { color: "#e2e8f0", size: 12 },
+      margin: { t: 25, r: 55, b: 55, l: 60 },
+      xaxis: { gridcolor: "#1e293b" },
+      yaxis: { gridcolor: "#1e293b" },
+    };
+
+    const fmtCurrency = (v) => "$" + Number(v || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      btn.classList.add("active");
+      setTimeout(() => window.dispatchEvent(new Event("resize")), 60);
+    }
+
+    function initDashboard() {
+      if (!ANALYTICS || !ANALYTICS.kpis) {
+        document.getElementById("kpiGrid").innerHTML = '<div class="empty-state">No analytics data found. Run <code>python -m churn_system.cli run-all</code> first.</div>';
+        return;
+      }
+
+      const k = ANALYTICS.kpis;
+      const evalData = ANALYTICS.model_evaluation || {};
+      const bestKey = evalData.best_model_key || "random_forest";
+      const bestMetrics = (evalData.models && evalData.models[bestKey]) ? evalData.models[bestKey].test_metrics : {};
+
+      document.getElementById("headerBadges").innerHTML = `
+        <span class="badge">Records: ${k.total_customers.toLocaleString()}</span>
+        <span class="badge green">Champion: ${evalData.best_model_name || "N/A"}</span>
+      `;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Total Customers</div>
+          <div class="kpi-value kpi-accent">${k.total_customers.toLocaleString()}</div>
+          <div class="kpi-sub">${k.churned_customers.toLocaleString()} historical churned</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Overall Churn Rate</div>
+          <div class="kpi-value kpi-warning">${k.overall_churn_rate_pct}%</div>
+          <div class="kpi-sub">Monthly revenue: ${fmtCurrency(k.total_monthly_revenue)}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Monthly Revenue at Risk</div>
+          <div class="kpi-value kpi-danger">${fmtCurrency(k.monthly_revenue_at_risk)}</div>
+          <div class="kpi-sub">Annualized: ${fmtCurrency(k.annualized_revenue_at_risk)}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">High-Risk Accounts</div>
+          <div class="kpi-value kpi-danger">${k.high_risk_customers.toLocaleString()}</div>
+          <div class="kpi-sub">${fmtCurrency(k.high_risk_monthly_revenue)}/mo direct exposure</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Champion Recall / Precision</div>
+          <div class="kpi-value kpi-success">${((bestMetrics.recall || 0) * 100).toFixed(1)}% / ${((bestMetrics.precision || 0) * 100).toFixed(1)}%</div>
+          <div class="kpi-sub">ROC-AUC: ${(bestMetrics.roc_auc || 0).toFixed(3)}</div>
+        </div>
+      `;
+
+      renderSegmentView();
+      renderDriversView();
+      renderModelEvalView();
+    }
+
+    function renderSegmentView() {
+      const dim = document.getElementById("segmentSelect").value;
+      const rows = (ANALYTICS.segments && ANALYTICS.segments[dim]) || [];
+
+      const labels = rows.map((r) => r.segment);
+      const churnRates = rows.map((r) => r.churn_rate_pct);
+      const revRisk = rows.map((r) => r.revenue_at_risk);
+
+      Plotly.newPlot(
+        "segmentChart",
+        [
+          {
+            x: labels,
+            y: churnRates,
+            name: "Churn Rate (%)",
+            type: "bar",
+            marker: { color: "#38bdf8" },
+            yaxis: "y",
+          },
+          {
+            x: labels,
+            y: revRisk,
+            name: "Monthly Revenue at Risk ($)",
+            type: "scatter",
+            mode: "lines+markers",
+            marker: { color: "#ef4444", size: 9 },
+            line: { width: 3 },
+            yaxis: "y2",
+          },
+        ],
+        {
+          ...PLOT_LAYOUT_BASE,
+          legend: { orientation: "h", y: 1.12 },
+          yaxis: { title: "Churn Rate (%)", gridcolor: "#1e293b" },
+          yaxis2: { title: "Revenue at Risk ($)", overlaying: "y", side: "right", showgrid: false },
+        },
+        { responsive: true }
+      );
+
+      document.getElementById("segmentTableBody").innerHTML = rows
+        .map(
+          (r) => `
+          <tr>
+            <td><strong>${r.segment}</strong></td>
+            <td>${r.customers.toLocaleString()}</td>
+            <td>${r.churned.toLocaleString()}</td>
+            <td><strong>${r.churn_rate_pct}%</strong></td>
+            <td>${r.avg_predicted_prob_pct}%</td>
+            <td>${r.high_risk_count.toLocaleString()}</td>
+            <td>${fmtCurrency(r.monthly_revenue)}</td>
+            <td style="color:#fca5a5;"><strong>${fmtCurrency(r.revenue_at_risk)}</strong></td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function renderDriversView() {
+      const matrix = (ANALYTICS.revenue_driver_segments || []).slice().reverse();
+      Plotly.newPlot(
+        "revenueDriverChart",
+        [
+          {
+            y: matrix.map((m) => m.label),
+            x: matrix.map((m) => m.revenue_at_risk),
+            type: "bar",
+            orientation: "h",
+            marker: {
+              color: matrix.map((m) => m.churn_rate_pct),
+              colorscale: "YlOrRd",
+              showscale: true,
+              colorbar: { title: "Churn %" },
+            },
+            text: matrix.map((m) => `${m.churn_rate_pct}% churn`),
+            textposition: "auto",
+          },
+        ],
+        {
+          ...PLOT_LAYOUT_BASE,
+          margin: { t: 20, r: 20, b: 45, l: 255 },
+          xaxis: { title: "Monthly Revenue at Risk ($)", gridcolor: "#1e293b" },
+        },
+        { responsive: true }
+      );
+
+      const drivers = (ANALYTICS.feature_drivers || []).slice(0, 12).reverse();
+      Plotly.newPlot(
+        "featureDriverChart",
+        [
+          {
+            y: drivers.map((d) => d.feature),
+            x: drivers.map((d) => d.combined_driver_score),
+            type: "bar",
+            orientation: "h",
+            marker: {
+              color: drivers.map((d) =>
+                d.direction === "Increases Churn Risk" ? "#ef4444" : "#10b981"
+              ),
+            },
+          },
+        ],
+        {
+          ...PLOT_LAYOUT_BASE,
+          margin: { t: 20, r: 20, b: 45, l: 215 },
+          xaxis: { title: "Combined Driver Score (Red=Risk+, Green=Risk-)", gridcolor: "#1e293b" },
+        },
+        { responsive: true }
+      );
+
+      document.getElementById("playbookTableBody").innerHTML = (ANALYTICS.retention_playbook || [])
+        .map(
+          (p) => `
+          <tr>
+            <td><strong>${p.action}</strong></td>
+            <td>${p.target_customers.toLocaleString()}</td>
+            <td>${p.high_risk_share_pct}%</td>
+            <td>${p.avg_churn_prob_pct}%</td>
+            <td style="color:#fca5a5;"><strong>${fmtCurrency(p.monthly_revenue_at_risk)}</strong></td>
+            <td>${fmtCurrency(p.annualized_exposure)}</td>
+          </tr>
+        `
+        )
+        .join("");
+
+      document.getElementById("topAccountsTableBody").innerHTML = (ANALYTICS.top_risk_accounts || [])
+        .map(
+          (a) => `
+          <tr>
+            <td><code>${a.customerID}</code></td>
+            <td>${a.Contract}</td>
+            <td>${a.InternetService}</td>
+            <td>${a.tenure}</td>
+            <td>${fmtCurrency(a.MonthlyCharges)}</td>
+            <td><strong>${a.churn_probability_pct}%</strong></td>
+            <td><span class="pill pill-${a.risk_tier}">${a.risk_tier}</span></td>
+            <td style="color:#fca5a5;"><strong>${fmtCurrency(a.monthly_revenue_at_risk)}</strong></td>
+            <td>${a.retention_action}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function renderModelEvalView() {
+      const models = (ANALYTICS.model_evaluation && ANALYTICS.model_evaluation.models) || {};
+      const rows = Object.values(models);
+
+      document.getElementById("modelComparisonBody").innerHTML = rows
+        .map((m) => {
+          const t = m.test_metrics;
+          const cv = m.cv_metrics;
+          return `
+            <tr>
+              <td><strong>${m.model_name}</strong></td>
+              <td><strong>${(t.precision * 100).toFixed(2)}%</strong></td>
+              <td><strong>${(t.recall * 100).toFixed(2)}%</strong></td>
+              <td>${(t.f1_score * 100).toFixed(2)}%</td>
+              <td>${(t.accuracy * 100).toFixed(2)}%</td>
+              <td>${t.roc_auc.toFixed(4)}</td>
+              <td>${t.pr_auc.toFixed(4)}</td>
+              <td>${(cv.precision_mean * 100).toFixed(2)}%</td>
+              <td>${(cv.recall_mean * 100).toFixed(2)}%</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      const traces = rows.map((m, idx) => ({
+        x: m.pr_curve.map((pt) => pt.recall),
+        y: m.pr_curve.map((pt) => pt.precision),
+        name: `${m.model_name} (PR-AUC ${m.test_metrics.pr_auc.toFixed(3)})`,
+        type: "scatter",
+        mode: "lines",
+        line: { width: 3, color: idx === 0 ? "#38bdf8" : "#a78bfa" },
+      }));
+
+      Plotly.newPlot(
+        "prCurveChart",
+        traces,
+        {
+          ...PLOT_LAYOUT_BASE,
+          legend: { orientation: "h", y: 1.15 },
+          xaxis: { title: "Recall", range: [0, 1.02], gridcolor: "#1e293b" },
+          yaxis: { title: "Precision", range: [0, 1.02], gridcolor: "#1e293b" },
+        },
+        { responsive: true }
+      );
+
+      document.getElementById("confusionSummary").innerHTML = rows
+        .map((m) => {
+          const cm = m.confusion_matrix;
+          return `<div style="margin-bottom:6px;"><strong>${m.model_name}:</strong> TP=${cm.tp}, FP=${cm.fp}, FN=${cm.fn}, TN=${cm.tn}</div>`;
+        })
+        .join("");
+
+      const threshRows = [];
+      rows.forEach((m) => {
+        (m.threshold_analysis || []).forEach((t) => {
+          threshRows.push(`
+            <tr>
+              <td>${m.model_name}</td>
+              <td>${t.threshold.toFixed(2)}</td>
+              <td>${(t.precision * 100).toFixed(1)}%</td>
+              <td>${(t.recall * 100).toFixed(1)}%</td>
+              <td>${(t.f1 * 100).toFixed(1)}%</td>
+              <td>${t.flagged_customers}</td>
+            </tr>
+          `);
+        });
+      });
+      document.getElementById("thresholdTableBody").innerHTML = threshRows.join("");
+    }
+
+    async function submitPrediction(event) {
+      event.preventDefault();
+      const form = event.target;
+      const payload = Object.fromEntries(new FormData(form).entries());
+      payload.tenure = Number(payload.tenure);
+      payload.MonthlyCharges = Number(payload.MonthlyCharges);
+      payload.SeniorCitizen = Number(payload.SeniorCitizen);
+
+      const box = document.getElementById("predictionResult");
+      box.style.display = "block";
+      box.innerHTML = "Scoring customer profile...";
+
+      try {
+        const res = await fetch("/api/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          box.innerHTML = `<span style="color:#fca5a5;">Error: ${data.error || "Request failed"}</span>`;
+          return;
+        }
+        box.innerHTML = `
+          <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
+            <div><span style="color:var(--muted);font-size:0.8rem;">Churn Probability</span><div style="font-size:1.5rem;font-weight:700;">${data.churn_probability_pct}%</div></div>
+            <div><span style="color:var(--muted);font-size:0.8rem;">Risk Tier</span><div><span class="pill pill-${data.risk_tier}">${data.risk_tier}</span></div></div>
+            <div><span style="color:var(--muted);font-size:0.8rem;">Monthly Rev at Risk</span><div style="font-size:1.2rem;font-weight:700;">$${data.monthly_revenue_at_risk}</div></div>
+            <div><span style="color:var(--muted);font-size:0.8rem;">Recommended Action</span><div style="font-weight:600;color:var(--accent);">${data.retention_action}</div></div>
+          </div>
+        `;
+      } catch (err) {
+        box.innerHTML = '<span style="color:#fcd34d;">Live API unavailable in static HTML mode. Run <code>python -m churn_system.cli serve</code> to use the real-time scorer.</span>';
+      }
+    }
+
+    initDashboard();
+  </script>
+</body>
+</html>

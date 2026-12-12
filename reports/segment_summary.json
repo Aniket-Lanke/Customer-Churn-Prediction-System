@@ -1,0 +1,1278 @@
+{
+  "kpis": {
+    "total_customers": 7043,
+    "churned_customers": 1675,
+    "overall_churn_rate_pct": 23.78,
+    "total_monthly_revenue": 512127.35,
+    "monthly_revenue_at_risk": 228927.29,
+    "annualized_revenue_at_risk": 2747127.48,
+    "high_risk_customers": 1911,
+    "medium_risk_customers": 1682,
+    "high_risk_monthly_revenue": 174548.76
+  },
+  "segments": {
+    "Contract": [
+      {
+        "segment": "Month-to-month",
+        "customers": 3862,
+        "churned": 1481,
+        "churn_rate_pct": 38.35,
+        "avg_predicted_prob_pct": 60.72,
+        "monthly_revenue": 282788.41,
+        "revenue_at_risk": 189544.91,
+        "high_risk_count": 1861
+      },
+      {
+        "segment": "One year",
+        "customers": 1444,
+        "churned": 152,
+        "churn_rate_pct": 10.53,
+        "avg_predicted_prob_pct": 23.78,
+        "monthly_revenue": 104536.33,
+        "revenue_at_risk": 29152.62,
+        "high_risk_count": 50
+      },
+      {
+        "segment": "Two year",
+        "customers": 1737,
+        "churned": 42,
+        "churn_rate_pct": 2.42,
+        "avg_predicted_prob_pct": 6.81,
+        "monthly_revenue": 124802.61,
+        "revenue_at_risk": 10229.76,
+        "high_risk_count": 0
+      }
+    ],
+    "tenure_group": [
+      {
+        "segment": "0-6m",
+        "customers": 636,
+        "churned": 329,
+        "churn_rate_pct": 51.73,
+        "avg_predicted_prob_pct": 71.88,
+        "monthly_revenue": 46741.92,
+        "revenue_at_risk": 36567.09,
+        "high_risk_count": 430
+      },
+      {
+        "segment": "7-12m",
+        "customers": 660,
+        "churned": 272,
+        "churn_rate_pct": 41.21,
+        "avg_predicted_prob_pct": 62.78,
+        "monthly_revenue": 46963.57,
+        "revenue_at_risk": 32673.06,
+        "high_risk_count": 352
+      },
+      {
+        "segment": "13-24m",
+        "customers": 1631,
+        "churned": 495,
+        "churn_rate_pct": 30.35,
+        "avg_predicted_prob_pct": 50.09,
+        "monthly_revenue": 119713.28,
+        "revenue_at_risk": 67032.29,
+        "high_risk_count": 571
+      },
+      {
+        "segment": "25-48m",
+        "customers": 2957,
+        "churned": 556,
+        "churn_rate_pct": 18.8,
+        "avg_predicted_prob_pct": 35.6,
+        "monthly_revenue": 215511.69,
+        "revenue_at_risk": 87095.77,
+        "high_risk_count": 558
+      },
+      {
+        "segment": "49m+",
+        "customers": 1159,
+        "churned": 23,
+        "churn_rate_pct": 1.98,
+        "avg_predicted_prob_pct": 5.64,
+        "monthly_revenue": 83196.89,
+        "revenue_at_risk": 5559.08,
+        "high_risk_count": 0
+      }
+    ],
+    "InternetService": [
+      {
+        "segment": "Fiber optic",
+        "customers": 3061,
+        "churned": 1105,
+        "churn_rate_pct": 36.1,
+        "avg_predicted_prob_pct": 54.33,
+        "monthly_revenue": 293226.18,
+        "revenue_at_risk": 159485.51,
+        "high_risk_count": 1554
+      },
+      {
+        "segment": "DSL",
+        "customers": 2516,
+        "churned": 458,
+        "churn_rate_pct": 18.2,
+        "avg_predicted_prob_pct": 34.38,
+        "monthly_revenue": 179112.39,
+        "revenue_at_risk": 61736.71,
+        "high_risk_count": 356
+      },
+      {
+        "segment": "No",
+        "customers": 1466,
+        "churned": 112,
+        "churn_rate_pct": 7.64,
+        "avg_predicted_prob_pct": 19.0,
+        "monthly_revenue": 39788.78,
+        "revenue_at_risk": 7705.07,
+        "high_risk_count": 1
+      }
+    ],
+    "PaymentMethod": [
+      {
+        "segment": "Electronic check",
+        "customers": 2348,
+        "churned": 835,
+        "churn_rate_pct": 35.56,
+        "avg_predicted_prob_pct": 54.74,
+        "monthly_revenue": 172143.72,
+        "revenue_at_risk": 103670.52,
+        "high_risk_count": 1047
+      },
+      {
+        "segment": "Mailed check",
+        "customers": 1594,
+        "churned": 332,
+        "churn_rate_pct": 20.83,
+        "avg_predicted_prob_pct": 37.03,
+        "monthly_revenue": 115113.61,
+        "revenue_at_risk": 48300.82,
+        "high_risk_count": 360
+      },
+      {
+        "segment": "Bank transfer (automatic)",
+        "customers": 1541,
+        "churned": 263,
+        "churn_rate_pct": 17.07,
+        "avg_predicted_prob_pct": 30.94,
+        "monthly_revenue": 111358.11,
+        "revenue_at_risk": 39441.7,
+        "high_risk_count": 271
+      },
+      {
+        "segment": "Credit card (automatic)",
+        "customers": 1560,
+        "churned": 245,
+        "churn_rate_pct": 15.71,
+        "avg_predicted_prob_pct": 29.12,
+        "monthly_revenue": 113511.91,
+        "revenue_at_risk": 37514.25,
+        "high_risk_count": 233
+      }
+    ],
+    "monthly_revenue_tier": [
+      {
+        "segment": "Premium ($95+)",
+        "customers": 1705,
+        "churned": 611,
+        "churn_rate_pct": 35.84,
+        "avg_predicted_prob_pct": 54.4,
+        "monthly_revenue": 176415.18,
+        "revenue_at_risk": 96015.32,
+        "high_risk_count": 854
+      },
+      {
+        "segment": "High ($70-$95)",
+        "customers": 2693,
+        "churned": 729,
+        "churn_rate_pct": 27.07,
+        "avg_predicted_prob_pct": 43.94,
+        "monthly_revenue": 223220.61,
+        "revenue_at_risk": 99365.55,
+        "high_risk_count": 871
+      },
+      {
+        "segment": "Medium ($35-$70)",
+        "customers": 1257,
+        "churned": 230,
+        "churn_rate_pct": 18.3,
+        "avg_predicted_prob_pct": 34.62,
+        "monthly_revenue": 75562.71,
+        "revenue_at_risk": 26495.17,
+        "high_risk_count": 186
+      },
+      {
+        "segment": "Low (<$35)",
+        "customers": 1388,
+        "churned": 105,
+        "churn_rate_pct": 7.56,
+        "avg_predicted_prob_pct": 18.78,
+        "monthly_revenue": 36928.85,
+        "revenue_at_risk": 7051.25,
+        "high_risk_count": 0
+      }
+    ],
+    "SeniorStatus": [
+      {
+        "segment": "Senior Citizen",
+        "customers": 1116,
+        "churned": 316,
+        "churn_rate_pct": 28.32,
+        "avg_predicted_prob_pct": 45.68,
+        "monthly_revenue": 82482.4,
+        "revenue_at_risk": 41388.89,
+        "high_risk_count": 387
+      },
+      {
+        "segment": "Non-Senior",
+        "customers": 5927,
+        "churned": 1359,
+        "churn_rate_pct": 22.93,
+        "avg_predicted_prob_pct": 38.75,
+        "monthly_revenue": 429644.95,
+        "revenue_at_risk": 187538.4,
+        "high_risk_count": 1524
+      }
+    ]
+  },
+  "revenue_driver_segments": [
+    {
+      "contract": "Month-to-month",
+      "internet_service": "Fiber optic",
+      "payment_method": "Electronic check",
+      "label": "Month-to-month | Fiber optic | Electronic check",
+      "customers": 790,
+      "churn_rate_pct": 64.18,
+      "avg_monthly_charge": 95.66,
+      "revenue_at_risk": 63479.35,
+      "high_risk_customers": 766
+    },
+    {
+      "contract": "Month-to-month",
+      "internet_service": "Fiber optic",
+      "payment_method": "Mailed check",
+      "label": "Month-to-month | Fiber optic | Mailed check",
+      "customers": 403,
+      "churn_rate_pct": 49.88,
+      "avg_monthly_charge": 95.3,
+      "revenue_at_risk": 28982.66,
+      "high_risk_customers": 328
+    },
+    {
+      "contract": "Month-to-month",
+      "internet_service": "DSL",
+      "payment_method": "Electronic check",
+      "label": "Month-to-month | DSL | Electronic check",
+      "customers": 652,
+      "churn_rate_pct": 34.97,
+      "avg_monthly_charge": 72.51,
+      "revenue_at_risk": 28564.2,
+      "high_risk_customers": 263
+    },
+    {
+      "contract": "Month-to-month",
+      "internet_service": "Fiber optic",
+      "payment_method": "Bank transfer (automatic)",
+      "label": "Month-to-month | Fiber optic | Bank transfer (automatic)",
+      "customers": 247,
+      "churn_rate_pct": 51.82,
+      "avg_monthly_charge": 97.16,
+      "revenue_at_risk": 18630.65,
+      "high_risk_customers": 214
+    },
+    {
+      "contract": "Month-to-month",
+      "internet_service": "Fiber optic",
+      "payment_method": "Credit card (automatic)",
+      "label": "Month-to-month | Fiber optic | Credit card (automatic)",
+      "customers": 242,
+      "churn_rate_pct": 54.96,
+      "avg_monthly_charge": 96.32,
+      "revenue_at_risk": 17772.45,
+      "high_risk_customers": 196
+    },
+    {
+      "contract": "Month-to-month",
+      "internet_service": "DSL",
+      "payment_method": "Mailed check",
+      "label": "Month-to-month | DSL | Mailed check",
+      "customers": 319,
+      "churn_rate_pct": 23.2,
+      "avg_monthly_charge": 70.64,
+      "revenue_at_risk": 10216.34,
+      "high_risk_customers": 26
+    },
+    {
+      "contract": "Month-to-month",
+      "internet_service": "DSL",
+      "payment_method": "Bank transfer (automatic)",
+      "label": "Month-to-month | DSL | Bank transfer (automatic)",
+      "customers": 217,
+      "churn_rate_pct": 27.65,
+      "avg_monthly_charge": 70.15,
+      "revenue_at_risk": 7714.09,
+      "high_risk_customers": 39
+    },
+    {
+      "contract": "One year",
+      "internet_service": "Fiber optic",
+      "payment_method": "Bank transfer (automatic)",
+      "label": "One year | Fiber optic | Bank transfer (automatic)",
+      "customers": 205,
+      "churn_rate_pct": 18.05,
+      "avg_monthly_charge": 96.01,
+      "revenue_at_risk": 7424.05,
+      "high_risk_customers": 18
+    },
+    {
+      "contract": "Month-to-month",
+      "internet_service": "DSL",
+      "payment_method": "Credit card (automatic)",
+      "label": "Month-to-month | DSL | Credit card (automatic)",
+      "customers": 209,
+      "churn_rate_pct": 24.4,
+      "avg_monthly_charge": 71.64,
+      "revenue_at_risk": 7278.56,
+      "high_risk_customers": 28
+    },
+    {
+      "contract": "One year",
+      "internet_service": "Fiber optic",
+      "payment_method": "Credit card (automatic)",
+      "label": "One year | Fiber optic | Credit card (automatic)",
+      "customers": 196,
+      "churn_rate_pct": 13.27,
+      "avg_monthly_charge": 95.47,
+      "revenue_at_risk": 6608.85,
+      "high_risk_customers": 9
+    },
+    {
+      "contract": "One year",
+      "internet_service": "Fiber optic",
+      "payment_method": "Mailed check",
+      "label": "One year | Fiber optic | Mailed check",
+      "customers": 130,
+      "churn_rate_pct": 16.15,
+      "avg_monthly_charge": 96.48,
+      "revenue_at_risk": 4319.72,
+      "high_risk_customers": 6
+    },
+    {
+      "contract": "One year",
+      "internet_service": "Fiber optic",
+      "payment_method": "Electronic check",
+      "label": "One year | Fiber optic | Electronic check",
+      "customers": 89,
+      "churn_rate_pct": 20.22,
+      "avg_monthly_charge": 96.93,
+      "revenue_at_risk": 3847.77,
+      "high_risk_customers": 17
+    }
+  ],
+  "feature_drivers": [
+    {
+      "feature": "is_month_to_month",
+      "lr_coefficient": 0.7027,
+      "lr_abs_importance": 0.7027,
+      "rf_importance": 0.1106,
+      "combined_driver_score": 0.8958,
+      "direction": "Increases Churn Risk"
+    },
+    {
+      "feature": "Contract_Two year",
+      "lr_coefficient": -0.8877,
+      "lr_abs_importance": 0.8877,
+      "rf_importance": 0.0783,
+      "combined_driver_score": 0.854,
+      "direction": "Reduces Churn Risk"
+    },
+    {
+      "feature": "tenure",
+      "lr_coefficient": -0.4368,
+      "lr_abs_importance": 0.4368,
+      "rf_importance": 0.0879,
+      "combined_driver_score": 0.6434,
+      "direction": "Reduces Churn Risk"
+    },
+    {
+      "feature": "Contract_Month-to-month",
+      "lr_coefficient": 0.2689,
+      "lr_abs_importance": 0.2689,
+      "rf_importance": 0.1023,
+      "combined_driver_score": 0.6139,
+      "direction": "Increases Churn Risk"
+    },
+    {
+      "feature": "TotalCharges",
+      "lr_coefficient": -0.3249,
+      "lr_abs_importance": 0.3249,
+      "rf_importance": 0.0586,
+      "combined_driver_score": 0.4479,
+      "direction": "Reduces Churn Risk"
+    },
+    {
+      "feature": "InternetService_Fiber optic",
+      "lr_coefficient": 0.3832,
+      "lr_abs_importance": 0.3832,
+      "rf_importance": 0.0347,
+      "combined_driver_score": 0.3727,
+      "direction": "Increases Churn Risk"
+    },
+    {
+      "feature": "annualized_revenue",
+      "lr_coefficient": 0.1871,
+      "lr_abs_importance": 0.1871,
+      "rf_importance": 0.0552,
+      "combined_driver_score": 0.3549,
+      "direction": "Increases Churn Risk"
+    },
+    {
+      "feature": "Contract_One year",
+      "lr_coefficient": 0.4713,
+      "lr_abs_importance": 0.4713,
+      "rf_importance": 0.0182,
+      "combined_driver_score": 0.3477,
+      "direction": "Increases Churn Risk"
+    },
+    {
+      "feature": "MonthlyCharges",
+      "lr_coefficient": 0.1871,
+      "lr_abs_importance": 0.1871,
+      "rf_importance": 0.052,
+      "combined_driver_score": 0.3405,
+      "direction": "Increases Churn Risk"
+    },
+    {
+      "feature": "InternetService_DSL",
+      "lr_coefficient": -0.4119,
+      "lr_abs_importance": 0.4119,
+      "rf_importance": 0.0162,
+      "combined_driver_score": 0.3052,
+      "direction": "Reduces Churn Risk"
+    },
+    {
+      "feature": "avg_monthly_spend",
+      "lr_coefficient": 0.1526,
+      "lr_abs_importance": 0.1526,
+      "rf_importance": 0.0436,
+      "combined_driver_score": 0.2831,
+      "direction": "Increases Churn Risk"
+    },
+    {
+      "feature": "tenure_group_49m+",
+      "lr_coefficient": -0.1197,
+      "lr_abs_importance": 0.1197,
+      "rf_importance": 0.0283,
+      "combined_driver_score": 0.1954,
+      "direction": "Reduces Churn Risk"
+    },
+    {
+      "feature": "charge_delta",
+      "lr_coefficient": 0.0856,
+      "lr_abs_importance": 0.0856,
+      "rf_importance": 0.0317,
+      "combined_driver_score": 0.1915,
+      "direction": "Increases Churn Risk"
+    },
+    {
+      "feature": "PaperlessBilling_No",
+      "lr_coefficient": -0.2627,
+      "lr_abs_importance": 0.2627,
+      "rf_importance": 0.0073,
+      "combined_driver_score": 0.181,
+      "direction": "Reduces Churn Risk"
+    },
+    {
+      "feature": "is_electronic_check",
+      "lr_coefficient": 0.1958,
+      "lr_abs_importance": 0.1958,
+      "rf_importance": 0.013,
+      "combined_driver_score": 0.1691,
+      "direction": "Increases Churn Risk"
+    }
+  ],
+  "retention_playbook": [
+    {
+      "action": "Offer 12-month contract discount + complimentary Online Security bundle",
+      "target_customers": 1054,
+      "avg_churn_prob_pct": 82.4,
+      "monthly_revenue_at_risk": 81688.13,
+      "annualized_exposure": 980257.56,
+      "high_risk_share_pct": 94.4
+    },
+    {
+      "action": "Incentivize Auto-Pay enrollment ($5/mo credit for 6 months)",
+      "target_customers": 843,
+      "avg_churn_prob_pct": 59.0,
+      "monthly_revenue_at_risk": 39285.62,
+      "annualized_exposure": 471427.44,
+      "high_risk_share_pct": 36.7
+    },
+    {
+      "action": "Early-tenure concierge onboarding + 1-year loyalty rate lock",
+      "target_customers": 749,
+      "avg_churn_prob_pct": 66.2,
+      "monthly_revenue_at_risk": 36259.4,
+      "annualized_exposure": 435112.8,
+      "high_risk_share_pct": 55.9
+    },
+    {
+      "action": "Proactive account review & tiered bundle optimization",
+      "target_customers": 588,
+      "avg_churn_prob_pct": 56.8,
+      "monthly_revenue_at_risk": 32588.7,
+      "annualized_exposure": 391064.4,
+      "high_risk_share_pct": 29.8
+    },
+    {
+      "action": "Targeted retention outreach with multi-service discount",
+      "target_customers": 359,
+      "avg_churn_prob_pct": 47.7,
+      "monthly_revenue_at_risk": 11207.92,
+      "annualized_exposure": 134495.04,
+      "high_risk_share_pct": 3.6
+    }
+  ],
+  "top_risk_accounts": [
+    {
+      "customerID": "3432-ZJWOB",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Bank transfer (automatic)",
+      "tenure": 1,
+      "MonthlyCharges": 118.75,
+      "churn_probability_pct": 93.9,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 111.52,
+      "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle"
+    },
+    {
+      "customerID": "8790-GNFKK",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Electronic check",
+      "tenure": 10,
+      "MonthlyCharges": 118.75,
+      "churn_probability_pct": 93.0,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 110.43,
+      "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle"
+    },
+    {
+      "customerID": "3068-GODOK",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Electronic check",
+      "tenure": 3,
+      "MonthlyCharges": 116.02,
+      "churn_probability_pct": 94.9,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 110.13,
+      "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle"
+    },
+    {
+      "customerID": "2278-MZPVE",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Electronic check",
+      "tenure": 1,
+      "MonthlyCharges": 114.84,
+      "churn_probability_pct": 95.0,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 109.12,
+      "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle"
+    },
+    {
+      "customerID": "9787-FPTUE",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Mailed check",
+      "tenure": 11,
+      "MonthlyCharges": 114.67,
+      "churn_probability_pct": 94.8,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 108.67,
+      "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle"
+    },
+    {
+      "customerID": "2889-LHFOM",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Credit card (automatic)",
+      "tenure": 0,
+      "MonthlyCharges": 118.75,
+      "churn_probability_pct": 91.5,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 108.62,
+      "retention_action": "Early-tenure concierge onboarding + 1-year loyalty rate lock"
+    },
+    {
+      "customerID": "2498-IMCIR",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Electronic check",
+      "tenure": 1,
+      "MonthlyCharges": 113.78,
+      "churn_probability_pct": 95.3,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 108.39,
+      "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle"
+    },
+    {
+      "customerID": "6893-PTPNI",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Electronic check",
+      "tenure": 8,
+      "MonthlyCharges": 117.51,
+      "churn_probability_pct": 92.2,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 108.38,
+      "retention_action": "Early-tenure concierge onboarding + 1-year loyalty rate lock"
+    },
+    {
+      "customerID": "6591-AMXXE",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Electronic check",
+      "tenure": 10,
+      "MonthlyCharges": 116.65,
+      "churn_probability_pct": 92.5,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 107.88,
+      "retention_action": "Early-tenure concierge onboarding + 1-year loyalty rate lock"
+    },
+    {
+      "customerID": "3567-HDCPR",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Electronic check",
+      "tenure": 4,
+      "MonthlyCharges": 118.3,
+      "churn_probability_pct": 91.1,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 107.75,
+      "retention_action": "Early-tenure concierge onboarding + 1-year loyalty rate lock"
+    },
+    {
+      "customerID": "6742-ZFWQW",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Electronic check",
+      "tenure": 3,
+      "MonthlyCharges": 115.45,
+      "churn_probability_pct": 93.1,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 107.52,
+      "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle"
+    },
+    {
+      "customerID": "2556-VKVVL",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Electronic check",
+      "tenure": 2,
+      "MonthlyCharges": 113.69,
+      "churn_probability_pct": 94.3,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 107.22,
+      "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle"
+    },
+    {
+      "customerID": "3548-QBNUW",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Bank transfer (automatic)",
+      "tenure": 8,
+      "MonthlyCharges": 116.89,
+      "churn_probability_pct": 91.7,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 107.22,
+      "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle"
+    },
+    {
+      "customerID": "5120-ULVSW",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Credit card (automatic)",
+      "tenure": 0,
+      "MonthlyCharges": 117.62,
+      "churn_probability_pct": 91.1,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 107.19,
+      "retention_action": "Early-tenure concierge onboarding + 1-year loyalty rate lock"
+    },
+    {
+      "customerID": "6894-FPWIN",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Credit card (automatic)",
+      "tenure": 2,
+      "MonthlyCharges": 116.87,
+      "churn_probability_pct": 91.6,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 107.08,
+      "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle"
+    },
+    {
+      "customerID": "7335-WAAOE",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Electronic check",
+      "tenure": 0,
+      "MonthlyCharges": 111.47,
+      "churn_probability_pct": 94.8,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 105.7,
+      "retention_action": "Early-tenure concierge onboarding + 1-year loyalty rate lock"
+    },
+    {
+      "customerID": "2394-UGXAR",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Electronic check",
+      "tenure": 10,
+      "MonthlyCharges": 111.02,
+      "churn_probability_pct": 95.2,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 105.69,
+      "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle"
+    },
+    {
+      "customerID": "4253-RMUBR",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Electronic check",
+      "tenure": 1,
+      "MonthlyCharges": 109.91,
+      "churn_probability_pct": 96.0,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 105.49,
+      "retention_action": "Early-tenure concierge onboarding + 1-year loyalty rate lock"
+    },
+    {
+      "customerID": "6427-EUIFJ",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Electronic check",
+      "tenure": 24,
+      "MonthlyCharges": 115.6,
+      "churn_probability_pct": 91.2,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 105.42,
+      "retention_action": "Offer 12-month contract discount + complimentary Online Security bundle"
+    },
+    {
+      "customerID": "7359-UEBNG",
+      "Contract": "Month-to-month",
+      "InternetService": "Fiber optic",
+      "PaymentMethod": "Bank transfer (automatic)",
+      "tenure": 10,
+      "MonthlyCharges": 118.75,
+      "churn_probability_pct": 88.4,
+      "risk_tier": "High",
+      "monthly_revenue_at_risk": 105.02,
+      "retention_action": "Early-tenure concierge onboarding + 1-year loyalty rate lock"
+    }
+  ],
+  "model_evaluation": {
+    "dataset_summary": {
+      "total_records": 7043,
+      "train_records": 5634,
+      "test_records": 1409,
+      "churn_rate": 0.2378
+    },
+    "selection_criterion": "recall",
+    "best_model_key": "logistic_regression",
+    "best_model_name": "Logistic Regression",
+    "models": {
+      "logistic_regression": {
+        "model_name": "Logistic Regression",
+        "test_metrics": {
+          "precision": 0.4896,
+          "recall": 0.7701,
+          "f1_score": 0.5986,
+          "accuracy": 0.7544,
+          "roc_auc": 0.8396,
+          "pr_auc": 0.5868
+        },
+        "cv_metrics": {
+          "precision_mean": 0.4936,
+          "recall_mean": 0.8067,
+          "f1_mean": 0.6124,
+          "roc_auc_mean": 0.8504
+        },
+        "confusion_matrix": {
+          "tn": 805,
+          "fp": 269,
+          "fn": 77,
+          "tp": 258
+        },
+        "classification_report": {
+          "Retained": {
+            "precision": 0.9126984126984127,
+            "recall": 0.749534450651769,
+            "f1-score": 0.8231083844580777,
+            "support": 1074.0
+          },
+          "Churned": {
+            "precision": 0.48956356736242884,
+            "recall": 0.7701492537313432,
+            "f1-score": 0.5986078886310905,
+            "support": 335.0
+          },
+          "accuracy": 0.7544357700496807,
+          "macro avg": {
+            "precision": 0.7011309900304208,
+            "recall": 0.7598418521915562,
+            "f1-score": 0.7108581365445841,
+            "support": 1409.0
+          },
+          "weighted avg": {
+            "precision": 0.8120950250564293,
+            "recall": 0.7544357700496807,
+            "f1-score": 0.7697317584097877,
+            "support": 1409.0
+          }
+        },
+        "threshold_analysis": [
+          {
+            "threshold": 0.3,
+            "precision": 0.387,
+            "recall": 0.9045,
+            "f1": 0.542,
+            "flagged_customers": 783
+          },
+          {
+            "threshold": 0.4,
+            "precision": 0.4394,
+            "recall": 0.8448,
+            "f1": 0.5781,
+            "flagged_customers": 644
+          },
+          {
+            "threshold": 0.5,
+            "precision": 0.4896,
+            "recall": 0.7701,
+            "f1": 0.5986,
+            "flagged_customers": 527
+          },
+          {
+            "threshold": 0.6,
+            "precision": 0.5346,
+            "recall": 0.6925,
+            "f1": 0.6034,
+            "flagged_customers": 434
+          },
+          {
+            "threshold": 0.7,
+            "precision": 0.6086,
+            "recall": 0.5522,
+            "f1": 0.579,
+            "flagged_customers": 304
+          }
+        ],
+        "pr_curve": [
+          {
+            "threshold": 0.0043,
+            "precision": 0.2378,
+            "recall": 1.0
+          },
+          {
+            "threshold": 0.0123,
+            "precision": 0.2458,
+            "recall": 1.0
+          },
+          {
+            "threshold": 0.0188,
+            "precision": 0.2544,
+            "recall": 1.0
+          },
+          {
+            "threshold": 0.0291,
+            "precision": 0.2636,
+            "recall": 1.0
+          },
+          {
+            "threshold": 0.0398,
+            "precision": 0.2735,
+            "recall": 1.0
+          },
+          {
+            "threshold": 0.0534,
+            "precision": 0.2841,
+            "recall": 1.0
+          },
+          {
+            "threshold": 0.0711,
+            "precision": 0.2957,
+            "recall": 1.0
+          },
+          {
+            "threshold": 0.0921,
+            "precision": 0.3045,
+            "recall": 0.9881
+          },
+          {
+            "threshold": 0.1153,
+            "precision": 0.3151,
+            "recall": 0.9791
+          },
+          {
+            "threshold": 0.14,
+            "precision": 0.3286,
+            "recall": 0.9761
+          },
+          {
+            "threshold": 0.1701,
+            "precision": 0.3425,
+            "recall": 0.9701
+          },
+          {
+            "threshold": 0.2065,
+            "precision": 0.3544,
+            "recall": 0.9552
+          },
+          {
+            "threshold": 0.2393,
+            "precision": 0.3664,
+            "recall": 0.9373
+          },
+          {
+            "threshold": 0.2728,
+            "precision": 0.3798,
+            "recall": 0.9194
+          },
+          {
+            "threshold": 0.3133,
+            "precision": 0.3948,
+            "recall": 0.9015
+          },
+          {
+            "threshold": 0.3466,
+            "precision": 0.4075,
+            "recall": 0.8746
+          },
+          {
+            "threshold": 0.3787,
+            "precision": 0.4264,
+            "recall": 0.8567
+          },
+          {
+            "threshold": 0.4117,
+            "precision": 0.4466,
+            "recall": 0.8358
+          },
+          {
+            "threshold": 0.4507,
+            "precision": 0.4664,
+            "recall": 0.809
+          },
+          {
+            "threshold": 0.494,
+            "precision": 0.4841,
+            "recall": 0.7731
+          },
+          {
+            "threshold": 0.5496,
+            "precision": 0.5072,
+            "recall": 0.7403
+          },
+          {
+            "threshold": 0.5925,
+            "precision": 0.5282,
+            "recall": 0.6985
+          },
+          {
+            "threshold": 0.6271,
+            "precision": 0.5668,
+            "recall": 0.6716
+          },
+          {
+            "threshold": 0.6664,
+            "precision": 0.5783,
+            "recall": 0.606
+          },
+          {
+            "threshold": 0.6995,
+            "precision": 0.6098,
+            "recall": 0.5552
+          },
+          {
+            "threshold": 0.7486,
+            "precision": 0.6062,
+            "recall": 0.4687
+          },
+          {
+            "threshold": 0.7841,
+            "precision": 0.6291,
+            "recall": 0.4
+          },
+          {
+            "threshold": 0.8112,
+            "precision": 0.6707,
+            "recall": 0.3343
+          },
+          {
+            "threshold": 0.8517,
+            "precision": 0.7355,
+            "recall": 0.2657
+          },
+          {
+            "threshold": 0.8832,
+            "precision": 0.7333,
+            "recall": 0.1642
+          },
+          {
+            "threshold": 0.9187,
+            "precision": 0.6897,
+            "recall": 0.0597
+          }
+        ]
+      },
+      "random_forest": {
+        "model_name": "Random Forest",
+        "test_metrics": {
+          "precision": 0.5176,
+          "recall": 0.7015,
+          "f1_score": 0.5957,
+          "accuracy": 0.7736,
+          "roc_auc": 0.8338,
+          "pr_auc": 0.5764
+        },
+        "cv_metrics": {
+          "precision_mean": 0.5231,
+          "recall_mean": 0.7164,
+          "f1_mean": 0.6047,
+          "roc_auc_mean": 0.8409
+        },
+        "confusion_matrix": {
+          "tn": 855,
+          "fp": 219,
+          "fn": 100,
+          "tp": 235
+        },
+        "classification_report": {
+          "Retained": {
+            "precision": 0.8952879581151832,
+            "recall": 0.7960893854748603,
+            "f1-score": 0.8427796944307541,
+            "support": 1074.0
+          },
+          "Churned": {
+            "precision": 0.5176211453744494,
+            "recall": 0.7014925373134329,
+            "f1-score": 0.5956907477820025,
+            "support": 335.0
+          },
+          "accuracy": 0.7735982966643009,
+          "macro avg": {
+            "precision": 0.7064545517448163,
+            "recall": 0.7487909613941466,
+            "f1-score": 0.7192352211063783,
+            "support": 1409.0
+          },
+          "weighted avg": {
+            "precision": 0.8054949259873295,
+            "recall": 0.7735982966643009,
+            "f1-score": 0.7840324998762248,
+            "support": 1409.0
+          }
+        },
+        "threshold_analysis": [
+          {
+            "threshold": 0.3,
+            "precision": 0.4161,
+            "recall": 0.8806,
+            "f1": 0.5651,
+            "flagged_customers": 709
+          },
+          {
+            "threshold": 0.4,
+            "precision": 0.4558,
+            "recall": 0.8,
+            "f1": 0.5807,
+            "flagged_customers": 588
+          },
+          {
+            "threshold": 0.5,
+            "precision": 0.5176,
+            "recall": 0.7015,
+            "f1": 0.5957,
+            "flagged_customers": 454
+          },
+          {
+            "threshold": 0.6,
+            "precision": 0.5735,
+            "recall": 0.5821,
+            "f1": 0.5778,
+            "flagged_customers": 340
+          },
+          {
+            "threshold": 0.7,
+            "precision": 0.6213,
+            "recall": 0.4358,
+            "f1": 0.5123,
+            "flagged_customers": 235
+          }
+        ],
+        "pr_curve": [
+          {
+            "threshold": 0.0,
+            "precision": 0.2378,
+            "recall": 1.0
+          },
+          {
+            "threshold": 0.0117,
+            "precision": 0.246,
+            "recall": 1.0
+          },
+          {
+            "threshold": 0.0204,
+            "precision": 0.2546,
+            "recall": 1.0
+          },
+          {
+            "threshold": 0.0302,
+            "precision": 0.2622,
+            "recall": 0.994
+          },
+          {
+            "threshold": 0.0415,
+            "precision": 0.2721,
+            "recall": 0.994
+          },
+          {
+            "threshold": 0.0537,
+            "precision": 0.2827,
+            "recall": 0.994
+          },
+          {
+            "threshold": 0.0668,
+            "precision": 0.2942,
+            "recall": 0.994
+          },
+          {
+            "threshold": 0.0848,
+            "precision": 0.3039,
+            "recall": 0.9851
+          },
+          {
+            "threshold": 0.1041,
+            "precision": 0.3173,
+            "recall": 0.9851
+          },
+          {
+            "threshold": 0.1181,
+            "precision": 0.331,
+            "recall": 0.9821
+          },
+          {
+            "threshold": 0.1392,
+            "precision": 0.3407,
+            "recall": 0.9642
+          },
+          {
+            "threshold": 0.1629,
+            "precision": 0.3548,
+            "recall": 0.9552
+          },
+          {
+            "threshold": 0.1892,
+            "precision": 0.3657,
+            "recall": 0.9343
+          },
+          {
+            "threshold": 0.2209,
+            "precision": 0.3802,
+            "recall": 0.9194
+          },
+          {
+            "threshold": 0.2592,
+            "precision": 0.3966,
+            "recall": 0.9045
+          },
+          {
+            "threshold": 0.2922,
+            "precision": 0.4136,
+            "recall": 0.8866
+          },
+          {
+            "threshold": 0.3326,
+            "precision": 0.4286,
+            "recall": 0.8597
+          },
+          {
+            "threshold": 0.3728,
+            "precision": 0.4441,
+            "recall": 0.8299
+          },
+          {
+            "threshold": 0.4069,
+            "precision": 0.4621,
+            "recall": 0.8
+          },
+          {
+            "threshold": 0.4372,
+            "precision": 0.4831,
+            "recall": 0.7701
+          },
+          {
+            "threshold": 0.4716,
+            "precision": 0.5061,
+            "recall": 0.7373
+          },
+          {
+            "threshold": 0.5137,
+            "precision": 0.5181,
+            "recall": 0.6836
+          },
+          {
+            "threshold": 0.5533,
+            "precision": 0.5455,
+            "recall": 0.6448
+          },
+          {
+            "threshold": 0.5909,
+            "precision": 0.5714,
+            "recall": 0.597
+          },
+          {
+            "threshold": 0.6394,
+            "precision": 0.5888,
+            "recall": 0.5343
+          },
+          {
+            "threshold": 0.6757,
+            "precision": 0.6163,
+            "recall": 0.4746
+          },
+          {
+            "threshold": 0.7211,
+            "precision": 0.6415,
+            "recall": 0.406
+          },
+          {
+            "threshold": 0.7628,
+            "precision": 0.6506,
+            "recall": 0.3224
+          },
+          {
+            "threshold": 0.7923,
+            "precision": 0.675,
+            "recall": 0.2418
+          },
+          {
+            "threshold": 0.8278,
+            "precision": 0.6892,
+            "recall": 0.1522
+          },
+          {
+            "threshold": 0.8804,
+            "precision": 0.6071,
+            "recall": 0.0507
+          }
+        ]
+      }
+    }
+  }
+}
